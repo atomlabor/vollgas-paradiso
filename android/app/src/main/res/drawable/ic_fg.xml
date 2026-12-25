@@ -1,0 +1,12 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Sonne mit Streifen -->
+    <path android:fillColor="#FFE08A" android:pathData="M33.200,46h41.600a21,21 0,0 0,-41.600 0zM33,48.500h42v4h-42zM34.300,55h39.400a21,21 0,0 1,-1.700 3.500h-36a21,21 0,0 1,-1.700 -3.500z" />
+    <!-- Straße -->
+    <path android:fillColor="#1A0A2E" android:pathData="M18,62h72v30h-72z" />
+    <path android:fillColor="#3B1C5C" android:pathData="M49,62h10l25,30h-60z" />
+    <path android:fillColor="#FFC857" android:pathData="M53.300,64h1.400l0.500,5h-2.400zM52.600,72h2.800l0.800,7h-4.400zM51.500,82h5l1.200,10h-7.400z" />
+    <!-- Palme -->
+    <path android:strokeColor="#1A0A2E" android:strokeWidth="2.600" android:strokeLineCap="round" android:pathData="M31,66c1,-12 0.500,-20 -1.500,-28" />
+    <path android:fillColor="#1A0A2E" android:pathData="M29.500,38c-3,-6 -8,-8 -13,-5c5,0 9,1 13,5zM29.500,38c-5,-1 -10,1 -12,7c4,-4 8,-6 12,-7zM29.500,38c-1,-6 2,-11 8,-11c-4,3 -6,6 -8,11zM29.500,38c4,-5 9,-6 14,-2c-5,-1 -9,0 -14,2zM29.500,38c5,0 9,3 10,9c-3,-4 -6,-7 -10,-9zM29.500,38c1,4 0,8 -4,11c1,-4 2,-7 4,-11z" />
+</vector>

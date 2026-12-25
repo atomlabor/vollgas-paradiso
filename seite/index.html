@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Vollgas Paradiso</title>
+<meta name="description" content="Vollgas Paradiso: ein Autorennen aus dem Fahrersitz, einmal quer durch L.A. Direkt im Browser spielbar und als App für Android Auto, solange das Auto auf P steht.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+@font-face{font-family:Anton;font-display:swap;src:url(spiel/fonts/anton-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Yellowtail;font-display:swap;src:url(spiel/fonts/yellowtail-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:400;font-display:swap;src:url(schrift/barlow-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:Barlow;font-weight:600;font-display:swap;src:url(schrift/barlow-latin-600-normal.woff2) format("woff2")}
+:root{color-scheme:dark;--nacht:#160a26;--lila:#2a1048;--pink:#e81e6b;--orange:#ff8a3c;--gold:#ffc857;--tuerkis:#0a8f8c;--hell:#fff6ec;--glut:linear-gradient(180deg,#ffe08a 8%,#ff8a3c 42%,#ff2f7e 78%,#b52ad1)}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--nacht);color:var(--hell);font:400 17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}section{padding:76px 0}img{display:block;max-width:100%;height:auto}a{color:inherit;text-underline-offset:.18em}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}h2{font-family:Anton,Impact,sans-serif;font-size:clamp(34px,5vw,58px);line-height:1.1}h3{font-family:Anton,Impact,sans-serif;font-size:25px;line-height:1.2}p{margin:0;max-width:66ch}.lead{font-size:19px;margin-top:14px}
+:focus-visible{outline:3px solid #19e6e0;outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
+.top{padding:14px 0 60px;background:linear-gradient(180deg,#3a1168 0,#a2277f 38%,#f0603f 78%,#ff9d4a)}
+.bar{display:flex;align-items:center;gap:20px;flex-wrap:wrap}.bar .al{display:flex;align-items:center;gap:12px;font-weight:600;text-decoration:none;margin-right:auto;min-height:48px}.bar .al img{height:60px;width:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}.bar nav{display:flex;gap:4px 22px;flex-wrap:wrap}.bar nav a{font-weight:600;text-decoration:none;padding:10px 0}.bar a:hover{text-decoration:underline}
+.kopf{display:grid;grid-template-columns:auto minmax(0,27rem);gap:20px 56px;align-items:end;justify-content:space-between;padding:22px 0 34px}
+h1{position:relative;width:max-content;max-width:100%;padding:0 .18em .16em 0;font-size:clamp(84px,16vw,190px)}h1 b{display:block;font:400 1em/1.05 Anton,Impact,sans-serif;transform:skewX(-8deg);transform-origin:0 100%;color:#fff;text-shadow:.03em .035em 0 #3a0f50}h1 i{position:absolute;right:-.02em;bottom:-.04em;font:400 .66em/1 Yellowtail,cursive;color:var(--gold);transform:rotate(-7deg);transform-origin:0 100%;text-shadow:.03em .035em 0 #3a0f50}
+.kopf p{font-size:18px;font-weight:600;line-height:1.45}.kopf .spruch{font:400 clamp(27px,2.7vw,34px)/1.2 Anton,Impact,sans-serif;margin-bottom:12px;text-wrap:balance}
+.geraet{background:#0c0516;border-radius:22px;padding:14px;box-shadow:0 22px 60px #4a0d3a90}
+#buehne{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#12081f}#buehne iframe,#buehne picture img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:cover}
+#los{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(0deg,#12081fd0,#12081f00 46%);cursor:pointer;display:flex;align-items:flex-end;padding:clamp(20px,4vw,46px)}#los span{font:400 clamp(28px,3.4vw,42px)/1 Anton,Impact,sans-serif;color:#fff;background:var(--pink);padding:.55em .95em;transform:skewX(-8deg);box-shadow:7px 7px 0 #2a0a45}#los:hover span{background:var(--hell);color:#2a0a45}
+.unter{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;padding:12px 6px 0;font-size:16px}.unter p{margin-right:auto}#voll{font:600 16px Barlow,sans-serif;min-height:44px;padding:0 16px;border:2px solid #ffffff70;background:none;color:inherit;cursor:pointer}#voll:hover{background:#ffffff1f}
+
+.st{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:34px;border-top:4px solid var(--pink)}.st>div{padding:20px 24px 0 0}.st>div+div{padding-left:24px;border-left:1px solid #ffffff2e}.st h3{margin-bottom:12px}.st dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:8px 16px}.st dt{font-weight:600}.st dd{margin:0}
+.tip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 48px;margin-top:40px}
+
+#vorn{background:var(--lila)}.vo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:32px 72px;align-items:center}.vo dl{margin:30px 0 0;display:grid;gap:20px}.vo dt{font:400 25px/1.2 Anton,Impact,sans-serif;color:var(--gold)}.vo dd{margin:3px 0 0;max-width:60ch}.vo figure{margin:0}.vo figure img{border-radius:34px;transform:rotate(3deg);box-shadow:0 20px 60px #000a}.vo figcaption{margin-top:26px;font-size:15px}
+
+.et{display:grid;gap:34px;margin-top:36px}.et article{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);background:var(--c);color:#fff}.et img{width:100%;height:100%;object-fit:cover;min-height:250px}.et div{padding:34px;align-self:center}.et h3{font-size:clamp(32px,3.8vw,46px)}.et h4{font:400 34px/1.1 Yellowtail,cursive;margin:22px 0 4px}.et p{margin-top:8px}
+
+#radio{background:var(--pink)}.ra{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 72px}.ra ol{list-style:none;margin:0;padding:0;border-top:3px solid #fff}.ra li{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid #ffffff66;font-weight:600;font-size:19px}.ra li span{font-weight:400;font-size:16px}
+
+#auto{background:#0f4c97}.pk{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:start}.pk>i{font:600 140px/1 Barlow,sans-serif;width:184px;height:184px;display:grid;place-items:center;border:7px solid #fff;border-radius:22px;font-style:normal}
+.sch{list-style:none;counter-reset:s;margin:36px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 56px}.sch li{counter-increment:s;display:grid;align-content:start;grid-template-columns:56px minmax(0,1fr);gap:0 18px}.sch li::before{content:counter(s);font:400 30px/56px Anton,Impact,sans-serif;width:56px;height:56px;text-align:center;background:#fff;color:#0f4c97;border-radius:50%;grid-row:span 2}.sch h3{margin:6px 0 6px}
+.hin{margin-top:44px;padding-top:28px;border-top:2px solid #ffffff59;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 56px}
+
+.si{display:grid;grid-template-columns:minmax(0,380px) minmax(0,1fr);gap:40px 72px;align-items:center}.si img{width:100%;max-width:380px;margin:auto}.si p+p{margin-top:14px}.cr{margin-top:52px;padding-top:26px;border-top:1px solid #ffffff2e;font-size:15px}.cr p{max-width:none}.cr p+p{margin-top:8px}
+footer{background:linear-gradient(90deg,#7a2a8c,#d02a72 45%,#d9542b);padding:40px 0}.fu{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}.fu img{height:96px;width:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}.fu a{font:400 clamp(32px,5vw,50px)/1.1 Anton,Impact,sans-serif}.fu p{font-size:14px;margin-left:auto;max-width:46ch}
+@media(max-width:860px){section{padding:56px 0}.kopf{grid-template-columns:minmax(0,1fr)}.st,.tip,.vo,.ra,.pk,.sch,.hin,.si,.et article{grid-template-columns:minmax(0,1fr)}.st>div,.st>div+div{padding:18px 0;border-left:0;border-bottom:1px solid #ffffff2e}.vo figure{max-width:250px;margin:auto}.et div{padding:24px 20px 28px}.pk>i{width:100px;height:100px;font-size:74px;border-width:5px;border-radius:14px;order:-1}.si img{max-width:280px}.fu p{margin-left:0}}
+@media(max-width:760px){.geraet{margin:0 -10px;padding:9px;border-radius:18px}#buehne{aspect-ratio:3/4.4}#los{justify-content:center}.top{padding-bottom:36px}.bar nav{width:100%}h1{font-size:24vw}}
+.ac{grid-template-columns:1fr 1fr;gap:26px}.ac article{grid-template-columns:minmax(0,1fr);align-content:start}.ac img{height:auto;min-height:0;aspect-ratio:16/9}.ac article:nth-child(2) img{order:0!important}.ac div{align-self:start;padding:24px 26px 30px}
+@media(max-width:700px){.ac{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:861px){.et article:nth-child(2) img{order:2}}
+</style>
+</head>
+<body>
+<header class="top"><div class="w">
+  <div class="bar">
+    <a class="al" href="https://atomlabor.de"><img src="bilder/atomlabor.png" width="182" height="122" alt=""><span>atomlabor.de</span></a>
+    <nav aria-label="Abschnitte"><a href="#anleitung">Anleitung</a><a href="#action">Action</a><a href="#tour">Tour</a><a href="#radio">Radio</a><a href="#auto">Ab ins Auto</a><a href="#siegel">Siegel</a></nav>
+  </div>
+  <div class="kopf"><h1 aria-label="Vollgas Paradiso"><b>VOLLGAS</b><i>Paradiso</i></h1><div><p class="spruch">Geparkt wie ein Engel. Gefahren wie der Teufel.</p><p>Ein Autorennen aus dem Fahrersitz, einmal quer durch L.A. Du lenkst mit einem Finger, Gas gibt der Wagen selbst.</p></div></div>
+  <div class="geraet">
+    <div id="buehne"><picture><source media="(max-width:760px)" srcset="bilder/titel-hoch.webp"><img src="bilder/titel-quer.webp" width="1600" height="900" alt="Blick aus dem Cockpit auf einen Palmenboulevard bei Sonnenuntergang, links ein Plakat von Atomlabor, vorn ein leuchtender Booster"></picture><button id="los"><span>Rennen starten</span></button></div>
+    <div class="unter"><p>Mit Ton. Am Handy am besten quer halten.</p><button id="voll" hidden>Vollbild</button></div>
+  </div>
+</div></header>
+
+<section id="anleitung"><div class="w">
+  <h2>Finger drauf, ziehen, fertig</h2>
+  <p class="lead">Leg den Finger irgendwo aufs Display. Seitlich ziehen lenkt, nach unten ziehen bremst. Der Nullpunkt wandert mit, Gegenlenken greift also sofort.</p>
+  <div class="st">
+    <div><h3>Touchscreen</h3><dl><dt>Lenken</dt><dd>seitlich ziehen</dd><dt>Bremsen</dt><dd>nach unten ziehen</dd><dt>Strom</dt><dd>zweimal kurz tippen oder der Blitz-Knopf</dd><dt>Pause</dt><dd>das blaue P oben</dd></dl></div>
+    <div><h3>Gamepad</h3><dl><dt>Lenken</dt><dd>linker Stick</dd><dt>Gas, Bremse</dt><dd>rechter und linker Trigger</dd><dt>Strom</dt><dd>A, B, X oder Y</dd><dt>Pause</dt><dd>Start</dd></dl></div>
+    <div><h3>Tastatur</h3><dl><dt>Lenken</dt><dd>Pfeiltasten oder A und D</dd><dt>Bremsen</dt><dd>Pfeil runter oder S</dd><dt>Strom</dt><dd>Leertaste</dd><dt>Pause</dt><dd>Esc</dd></dl></div>
+  </div>
+  <div class="tip">
+    <p><b>Die Fahrhilfe hat drei Stufen.</b> Bei „viel“ findet der Wagen fast allein durch die Kurve, bei „aus“ gehört er dir. Zum Eingewöhnen steht sie auf „mittel“.</p>
+    <p><b>Driften geht auch.</b> Kräftig einlenken und dabei den Finger tief nach unten ziehen. Das Heck kommt, und der Strom lädt.</p>
+  </div>
+</div></section>
+
+<section id="vorn"><div class="w vo">
+  <div><h2>So kommst du nach vorn</h2>
+  <dl>
+    <div><dt>Leuchtende Blitze</dt><dd>Durchfahren gibt sofort Schub. Mehrere am Stück geben mehr.</dd></div>
+    <div><dt>Strom</dt><dd>Lädt beim Bremsen, Driften und im Windschatten. Der Ring um den Blitz-Knopf zeigt, wie viel drin ist. Zünden, wann du willst.</dd></div>
+    <div><dt>Abräumen</dt><dd>Triffst du einen Gegner mit Schub von hinten, hebt er ab. Du nicht.</dd></div>
+    <div><dt>Rampen</dt><dd>Drei Stück pro Runde. Je schneller, desto weiter, und in der Luft hängen noch mehr Blitze.</dd></div>
+    <div><dt>Knapp vorbei</dt><dd>Dicht am Gegner überholen bringt Punkte und Strom.</dd></div>
+  </dl></div>
+  <figure><img src="bilder/clip.webp" width="420" height="678" alt="Handyvideo im Spiel: Das Auto fliegt über eine Rampe, darunter witzige Kommentare" loading="lazy"><figcaption>Nach großen Stunts landet dein Sprung als Clip im Netz. Die Kommentare sind gnadenlos.</figcaption></figure>
+</div></section>
+
+<section id="action"><div class="w">
+  <h2>Und dann kommt der Obsttransporter</h2>
+  <p class="lead">In jeder Etappe wird es ab der zweiten Runde ungemütlich. Oben im Bild steht, was zu tun ist. Bei den großen Treffern schaltet das Spiel auf Filmkamera und Zeitlupe, das Lenken übernimmt solange der Wagen.</p>
+  <div class="et ac">
+    <article style="--c:#b34700"><img src="bilder/obst.webp" width="1200" height="675" alt="Ein Laster voller Orangen verliert Kisten auf der Fahrbahn" loading="lazy"><div><h3>Obsttransporter</h3><p>Erst den Kisten ausweichen. Steht oben „Jetzt rammen!“, ist dein Strom voll: zünden und drauf.</p></div></article>
+    <article style="--c:#2450d8"><img src="bilder/amt.webp" width="1200" height="675" alt="Ein weißer Wagen mit Blaulicht drängt sich neben dich" loading="lazy"><div><h3>Ordnungsamt</h3><p>Jeder Rempler kostet dich einen Strafzettel. Häng die Wagen mit Strom ab oder lenk dagegen und schieb sie weg.</p></div></article>
+    <article style="--c:#b0102a"><img src="bilder/heli.webp" width="1200" height="675" alt="Ein Hubschrauber wirft gelbe Parkkrallen vor dir ab" loading="lazy"><div><h3>Hubschrauber</h3><p>Er wirft Parkkrallen. Wo der rote Ring blinkt, schlägt gleich eine ein. Ohne Treffer gibt es den dicken Bonus.</p></div></article>
+    <article style="--c:#8a2be2"><img src="bilder/ring.webp" width="1200" height="675" alt="Der Wagen fliegt durch einen brennenden Ring" loading="lazy"><div><h3>Feuerring</h3><p>In der letzten Runde hängt er hinter der dritten Rampe. Mittig abspringen, danach wartet das Feuerwerk.</p></div></article>
+  </div>
+</div></section>
+
+<section id="tour"><div class="w">
+  <h2>Drei Etappen, und nach jeder eine Bonusrunde</h2>
+  <p class="lead">Drei Runden, acht Autos, du startest von ganz hinten. Danach wird es albern.</p>
+  <div class="et">
+    <article style="--c:#c2255c"><img src="bilder/abend.webp" width="1200" height="675" alt="Cockpitblick bei Abendsonne, Publikum jubelt am Straßenrand" loading="lazy"><div><h3>Abendsonne</h3><p>Palmen, Pier und tief stehende Sonne. Gut zum Reinkommen.</p><h4>Flamingo-Alarm</h4><p>45 Sekunden, um so viele Plastikflamingos wie möglich umzunieten.</p></div></article>
+    <article style="--c:#33288f"><img src="bilder/regen.webp" width="1200" height="675" alt="Nasse Straße in Downtown, Neonschilder spiegeln sich im Asphalt" loading="lazy"><div><h3>Regen in L.A.</h3><p>Die Straße spiegelt, der Bremsweg wird länger. Früher vom Gas.</p><h4>Blitzermarathon</h4><p>Je schneller du geblitzt wirst, desto mehr Punkte. Von jedem Blitz gibt es ein Foto, auf dem wirklich dein Auto ist.</p></div></article>
+    <article style="--c:#0a7f7c"><img src="bilder/nacht.webp" width="1200" height="675" alt="Mitternacht in der Stadt, am Hang leuchtet der Schriftzug Atomlabor" loading="lazy"><div><h3>Mitternacht</h3><p>Neon, Sterne und die härtesten Gegner der Tour.</p><h4>Donut-Jagd</h4><p>Einsammeln, was glasiert ist. Im Stand haben die keine Kalorien.</p></div></article>
+  </div>
+</div></section>
+
+<section id="radio"><div class="w ra">
+  <div><h2>Atomlabor FM, der Sender für alle, die gerade stehen</h2>
+  <p class="lead">Im Auto läuft Radio, und der Moderator kommentiert dein Rennen mit. Er sieht jede Wand, die du triffst.</p>
+  <p style="margin-top:14px">Musik, Moderator und Effekte lassen sich einzeln abschalten.</p></div>
+  <ol><li>Charting the Great Unknown <span>läuft gerade</span></li></ol>
+</div></section>
+
+<section id="auto"><div class="w">
+  <div class="pk"><div><h2>Ab ins Auto: Wählhebel auf P, dann los</h2><p class="lead">Im Parkmodus läuft das Rennen direkt auf dem Autodisplay. Du brauchst Android Auto und ein Handy mit Android 15 oder neuer.</p></div><i aria-hidden="true">P</i></div>
+  <ol class="sch">
+    <li><h3>App installieren</h3><p><a href="https://github.com/atomlabor/vollgas-paradiso/releases/latest/download/vollgas-paradiso.apk">vollgas-paradiso.apk</a> aufs Handy laden, antippen und die Installation aus dieser Quelle erlauben.</p></li>
+    <li><h3>Entwicklermodus öffnen</h3><p>In den Handy-Einstellungen Android Auto suchen, dort ganz unten auf „Version“ tippen. Dann zehnmal auf die Versions- und Berechtigungsinfos tippen und mit OK bestätigen.</p></li>
+    <li><h3>Unbekannte Quellen erlauben</h3><p>Oben rechts über die drei Punkte in die Entwicklereinstellungen und „Unbekannte Quellen“ einschalten. Hast du das für Standgas schon gemacht, entfallen Schritt 2 und 3.</p></li>
+    <li><h3>Verbinden und spielen</h3><p>Handy mit dem Auto verbinden, auf P stellen und Vollgas Paradiso in der App-Übersicht antippen.</p></li>
+  </ol>
+  <div class="hin">
+    <p><b>Trotz P gesperrt?</b> Zieh zusätzlich die Feststellbremse. Bei Spielen in Android Auto hat genau das <a href="https://autoevolution.com/news/instant-fix-brings-back-games-to-android-auto-214065.html">schon anderen geholfen</a>.</p>
+    <p><b>Du musst los?</b> Sobald das Auto rollt, <a href="https://developer.android.com/training/cars/platforms/android-auto">beendet Android Auto das Spiel</a>. Dein Rennen ist gesichert: wieder auf P, App öffnen, „Weiterfahren“.</p>
+    <p><b>Handy wird heiß?</b> Das Spiel merkt das und nimmt die Grafik in Stufen zurück, zuerst die Spiegelungen. Leg das Handy nicht auf die induktive Ladeschale, die heizt zusätzlich. In den Einstellungen gibt es auch „Grafik: sparsam“.</p>
+    <p><b>Breites Display?</b> Das Bild füllt jedes Format ohne schwarze Balken. Der Blitz-Knopf wandert auf Wunsch nach links, praktisch vom Beifahrersitz aus.</p>
+  </div>
+  <p style="margin-top:28px;font-size:16px">Quellen: <a href="https://developer.android.com/training/cars/testing">Google zu Entwicklermodus und unbekannten Quellen</a>, <a href="https://developer.android.com/training/cars/parked/games">Google zu Spielen im Auto</a></p>
+</div></section>
+
+<section id="siegel"><div class="w">
+  <div class="si">
+    <img src="bilder/siegel.webp" width="802" height="849" alt="Siegel: Vibe coded, KI als Werkzeug. Von Menschen erdacht und gestaltet, an echter Hardware erprobt. Offen deklariert." loading="lazy">
+    <div><h2>Vibe coded, und das steht hier offen drauf</h2>
+    <p class="lead">Die Ansage kommt von Atomlabor, den Code hat eine KI geschrieben. Auch die Stimme des Moderators ist mit KI erzeugt.</p>
+    <p>Die Stadt entsteht beim Laden: Häuser, Palmen, Neonschilder und Plakate werden live berechnet. Himmel und Bodentexturen beruhen auf echten Aufnahmen.</p>
+    <p><b>Quellcode:</b> liegt offen auf <a href="https://github.com/atomlabor/vollgas-paradiso">GitHub</a>. Läuft es bei dir im Auto? Oder eben nicht? Schreib es dort als Issue.</p></div>
+  </div>
+  <div class="cr">
+    <p><b>Auto:</b> <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> von Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, fürs Spiel vereinfacht und umgefärbt. <b>Himmel und Texturen:</b> <a href="https://polyhaven.com">Poly Haven</a>, CC0.</p>
+    <p><b>Moderator:</b> Stimme erzeugt mit ElevenLabs (<a href="https://elevenlabs.io">elevenlabs.io</a>). <b>Technik und Schriften:</b> three.js (MIT), Anton und Barlow (SIL OFL), Yellowtail (Apache 2.0).</p>
+  </div>
+</div></section>
+
+<footer><div class="w fu"><img src="bilder/atomlabor.png" width="182" height="122" alt="Atomlabor"><a href="https://atomlabor.de">atomlabor.de</a><p>Android Auto ist eine Marke von Google LLC. Vollgas Paradiso ist ein Hobbyprojekt und gehört weder zu Google noch zu einem Autohersteller.</p></div></footer>
+
+<script>
+{
+  const $ = i => document.getElementById(i), b = $('buehne'), v = $('voll');
+  $('los').addEventListener('click', () => { const f = document.createElement('iframe'); f.title = 'Vollgas Paradiso'; f.allow = 'autoplay; fullscreen; gamepad'; f.src = 'spiel/index.html?lang=de'; b.replaceChildren(f); f.addEventListener('load', () => f.focus()); v.hidden = !document.fullscreenEnabled; });
+  v.addEventListener('click', () => { b.requestFullscreen?.().catch(() => { v.hidden = true; }); });
+}
+</script>
+</body>
+</html>

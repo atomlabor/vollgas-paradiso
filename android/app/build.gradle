@@ -1,0 +1,27 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'de.atomlabor.vollgas'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'de.atomlabor.vollgas'
+        minSdk 26        // Handy ab Android 8; Android Auto zeigt Spiele erst ab Android 15
+        targetSdk 36
+        versionCode 3
+        versionName '1.2.0'
+    }
+    // Das Spiel liegt einmal in ../web und wird unverändert in die App gepackt
+    sourceSets { main { assets.srcDirs = ['../../web'] } }
+    // Eigener Schlüssel: android/keystore.properties anlegen (siehe README). Ohne die Datei wird mit dem Debug-Schlüssel signiert.
+    def ks = rootProject.file('keystore.properties')
+    signingConfigs {
+        if (ks.exists()) {
+            def p = new Properties(); ks.withInputStream { p.load(it) }
+            eigen { storeFile rootProject.file(p.storeFile); storePassword p.storePassword; keyAlias p.keyAlias; keyPassword p.keyPassword }
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig ks.exists() ? signingConfigs.eigen : signingConfigs.debug }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    lint { abortOnError true }
+}

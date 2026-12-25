@@ -1,0 +1,8 @@
+<resources>
+    <color name="nacht">#12081F</color>
+    <style name="Spiel" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">@color/nacht</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+    </style>
+</resources>

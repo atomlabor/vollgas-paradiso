@@ -1,0 +1,6 @@
+// Die drei Etappen: Himmel, Licht, Wetter. az = Himmelsrichtung der Sonne (0 = nach +z), el = Sonnenhöhe in Grad.
+export const ETAPPEN = [
+  { id: 'abend', strahl: .36, himmel: 'himmel1', az: -.52, el: 11, sonne: ['#ffb67c', 4.0], oben: ['#a99be0', .66], unten: ['#d08f92', .40], boden: ['#6a4c58', .30], dunst: [.00085, .90, .86], nacht: .12, nass: 0, licht: 0, regen: 0, exp: .92, titel: { de: 'Abendsonne', en: 'Golden hour' }, sub: { de: 'Palmen, Pier und Feierabendverkehr', en: 'Palms, pier and rush hour' } },
+  { id: 'regen', himmel: 'himmel2', az: -.7, el: 16, sonne: ['#8f7fa8', .10], oben: ['#5b6796', .60], unten: ['#5a4a66', .34], boden: ['#2c2c40', .30], dunst: [.0024, .95, 1], nacht: .72, nass: 1, licht: .8, regen: 1, exp: 1.12, titel: { de: 'Regen in L.A.', en: 'Rain in L.A.' }, sub: { de: 'Das glaubt dir später keiner', en: 'Nobody will believe you' } },
+  { id: 'nacht', himmel: 'himmel3', az: -.52 - .66, el: 21, sonne: ['#9fb4ff', .10], oben: ['#4a4684', .42], unten: ['#5a3458', .26], boden: ['#241a34', .26], dunst: [.0013, .94, 1], nacht: 1, nass: .46, licht: 1, regen: 0, exp: 1.1, titel: { de: 'Mitternacht', en: 'Midnight' }, sub: { de: 'Die Stadt leuchtet. Du hoffentlich auch', en: 'The city glows. Hopefully so do you' } },
+];
