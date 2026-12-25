@@ -16,7 +16,7 @@
 Ein Autorennen aus dem Fahrersitz, einmal quer durch L.A. Du lenkst mit einem Finger, Gas gibt der Wagen selbst.
 Läuft als App in **Android Auto**, solange das Auto auf P steht, auf dem Handy und im Browser.
 
-**[App herunterladen (APK)](https://github.com/atomlabor/vollgas-paradiso/releases/latest/download/vollgas-paradiso.apk)** · [So kommt sie ins Auto](#ab-ins-auto)
+**[App herunterladen (APK)](https://github.com/atomlabor/vollgas-paradiso/raw/main/download/vollgas-paradiso.apk)** · [So kommt sie ins Auto](#ab-ins-auto)
 
 ## Die Story
 
@@ -53,7 +53,7 @@ Vielleicht gewinnst du. Dein Auto hat sich in der ganzen Zeit keinen Meter beweg
 
 Du brauchst Android Auto und ein Handy mit Android 15 oder neuer.
 
-1. [vollgas-paradiso.apk](https://github.com/atomlabor/vollgas-paradiso/releases/latest/download/vollgas-paradiso.apk)
+1. [vollgas-paradiso.apk](https://github.com/atomlabor/vollgas-paradiso/raw/main/download/vollgas-paradiso.apk)
    aufs Handy laden, antippen und die Installation aus dieser Quelle erlauben.
 2. In den Handy-Einstellungen *Android Auto* öffnen und ganz unten auf *Version* tippen. Dann zehnmal auf die Versions-
    und Berechtigungsinfos tippen und mit OK bestätigen.
@@ -123,6 +123,7 @@ Den Inhalt von `ausgabe/` auf den Webspace kopieren. Die Seite lädt nichts von 
 |---|---|
 | `web/` | Das Spiel: JavaScript mit WebGL 2, ohne Build-Schritt. Wird unverändert in die App gepackt. |
 | `android/` | Die Android-App mit Android-Auto-Anbindung, eine einzige Java-Klasse |
+| `download/` | Die fertige App (Version 1.2.0) mit SHA-256-Prüfsumme |
 | `seite/` | Die Webseite mit Spiel und Anleitung |
 
 Für die App den Ordner `android/` in Android Studio öffnen oder im Terminal mit Gradle 8.14, JDK 17 und Android SDK 36:

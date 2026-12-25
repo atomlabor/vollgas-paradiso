@@ -16,7 +16,7 @@
 A street race from the driver's seat, right across L.A. You steer with one finger, the car does the throttle.
 Runs as an app in **Android Auto** while the car is in park, on your phone and in the browser.
 
-**[Download the app (APK)](https://github.com/atomlabor/vollgas-paradiso/releases/latest/download/vollgas-paradiso.apk)** · [How to get it into your car](#into-the-car)
+**[Download the app (APK)](https://github.com/atomlabor/vollgas-paradiso/raw/main/download/vollgas-paradiso.apk)** · [How to get it into your car](#into-the-car)
 
 ## The story
 
@@ -53,7 +53,7 @@ Maybe you win. Your car has not moved an inch the whole time.
 
 You need Android Auto and a phone with Android 15 or newer.
 
-1. Download [vollgas-paradiso.apk](https://github.com/atomlabor/vollgas-paradiso/releases/latest/download/vollgas-paradiso.apk)
+1. Download [vollgas-paradiso.apk](https://github.com/atomlabor/vollgas-paradiso/raw/main/download/vollgas-paradiso.apk)
    to your phone, tap it and allow installing from this source.
 2. Open *Android Auto* in the phone settings and tap *Version* at the very bottom. Then tap the version and permission info
    ten times and confirm with OK.
@@ -123,6 +123,7 @@ Copy the contents of `ausgabe/` to your web space. The page loads nothing from t
 |---|---|
 | `web/` | The game: JavaScript with WebGL 2, no build step. Packed into the app unchanged. |
 | `android/` | The Android app with Android Auto support, a single Java class |
+| `download/` | The finished app (version 1.2.0) with SHA-256 checksum |
 | `seite/` | The website with game and tutorial |
 
 For the app, open `android/` in Android Studio, or use a terminal with Gradle 8.14, JDK 17 and Android SDK 36:

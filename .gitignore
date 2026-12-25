@@ -7,3 +7,4 @@ ausgabe/
 keystore.properties
 *.apk
 .DS_Store
+!download/vollgas-paradiso.apk
