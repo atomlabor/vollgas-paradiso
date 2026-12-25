@@ -46,6 +46,7 @@ Vielleicht gewinnst du. Dein Auto hat sich in der ganzen Zeit keinen Meter beweg
 - Nach jeder Etappe eine Bonusrunde: Flamingo-Alarm, Blitzermarathon, Donut-Jagd
 - Booster zum Einsammeln, die sofort schieben, dazu Rampen, Drifts und Windschatten
 - Ein Moderator, der dein Rennen kommentiert und jede Wand sieht, die du triffst
+- Sechs Songs im Radio, für jede Etappe und jede Bonusrunde einer
 - Filmkamera mit Zeitlupe bei den großen Treffern
 - Deutsch und Englisch, je nach Gerätesprache. Der Moderator spricht Deutsch.
 
@@ -73,6 +74,7 @@ Google erklärt das hier: [Testen und unbekannte Quellen](https://developer.andr
 | Lenken | Finger auflegen, seitlich ziehen | linker Stick | Pfeiltasten oder A und D |
 | Bremsen | nach unten ziehen | linker Trigger | Pfeil runter oder S |
 | Strom zünden | zweimal tippen oder Blitz-Knopf | A, B, X oder Y | Leertaste |
+| Nächster Song | auf die Senderanzeige tippen | – | N |
 | Pause | blaues P | Start | Esc |
 
 Gas gibt der Wagen selbst. In den Einstellungen gibt es drei Stufen Fahrhilfe, den Blitz-Knopf für links oder rechts und
@@ -98,6 +100,7 @@ gebaut wird, wie es aussehen soll und wann es Spaß macht, entscheidet ein Mensc
 |---|---|
 | Idee, Stil, Figuren, Entscheidungen | ein Mensch: Jens (Atomlabor) |
 | Code, 3D-Stadt, Effekte, Sprüche | KI als Werkzeug, angeleitet von Jens |
+| Musik | Fünf der sechs Songs: Jens, umgesetzt mit [Google Flow Music](https://www.flowmusic.app) |
 | Stimme des Moderators | KI-Stimme von [ElevenLabs](https://elevenlabs.io) |
 | Probefahrten und Abnahme | ein Mensch: Jens |
 
@@ -123,7 +126,7 @@ Den Inhalt von `ausgabe/` auf den Webspace kopieren. Die Seite lädt nichts von 
 |---|---|
 | `web/` | Das Spiel: JavaScript mit WebGL 2, ohne Build-Schritt. Wird unverändert in die App gepackt. |
 | `android/` | Die Android-App mit Android-Auto-Anbindung, eine einzige Java-Klasse |
-| `download/` | Die fertige App (Version 1.2.0) mit SHA-256-Prüfsumme |
+| `download/` | Die fertige App (Version 1.3.0) mit SHA-256-Prüfsumme |
 | `seite/` | Die Webseite mit Spiel und Anleitung |
 
 Für die App den Ordner `android/` in Android Studio öffnen oder im Terminal mit Gradle 8.14, JDK 17 und Android SDK 36:
@@ -149,8 +152,19 @@ Wo du etwas änderst, in `web/js/`:
 | `orte.js` | Himmel, Licht und Wetter der drei Etappen |
 | `ui.js`, `main.js` | Texte, Anzeige, Ablauf, Eingabe, Speicherstand |
 
-**Eigene Songs:** MP3 nach `web/audio/` legen und in `ton.js` unter `SONGS` eintragen. Ab zwei Songs erscheint der Knopf
-für den nächsten.
+**Eigene Songs:** MP3 nach `web/audio/` legen und in `ton.js` unter `SONGS` eintragen. Die ersten drei eröffnen die
+Etappen, die nächsten drei die Bonusrunden, danach geht es der Reihe nach weiter.
+
+## Atomlabor FM: die Playlist
+
+| Song | Läuft zu |
+|---|---|
+| Hollywood Smile | Abendsonne |
+| Filtered Love | Regen in L.A. |
+| Neon Highway | Mitternacht |
+| Bring The Flow | Flamingo-Alarm |
+| Soundclash | Blitzermarathon |
+| Charting the Great Unknown | Donut-Jagd |
 
 ## Unterstützen
 

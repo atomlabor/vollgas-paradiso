@@ -46,6 +46,7 @@ Maybe you win. Your car has not moved an inch the whole time.
 - A bonus round after each stage: flamingo alarm, speed camera marathon, donut hunt
 - Boosters that push you instantly, plus ramps, drifts and slipstream
 - A radio host who comments on your race and sees every wall you hit
+- Six songs on the radio, one for every stage and every bonus round
 - Film camera with slow motion for the big hits
 - English and German, depending on your device language. The radio host speaks German.
 
@@ -73,6 +74,7 @@ Google explains it here: [Testing and unknown sources](https://developer.android
 | Steer | touch and drag sideways | left stick | arrow keys or A and D |
 | Brake | drag down | left trigger | arrow down or S |
 | Fire the boost | double tap or the bolt button | A, B, X or Y | space |
+| Next song | tap the station display | – | N |
 | Pause | the blue P | Start | Esc |
 
 The car handles the throttle. The settings offer three levels of driving assist, the bolt button on the left or right and an
@@ -98,6 +100,7 @@ it should look and when it is fun is decided by a human.
 |---|---|
 | Idea, style, characters, decisions | a human: Jens (Atomlabor) |
 | Code, 3D city, effects, one-liners | AI as a tool, directed by Jens |
+| Music | Five of the six songs: Jens, made with [Google Flow Music](https://www.flowmusic.app) |
 | Voice of the radio host | AI voice by [ElevenLabs](https://elevenlabs.io) |
 | Test drives and sign-off | a human: Jens |
 
@@ -123,7 +126,7 @@ Copy the contents of `ausgabe/` to your web space. The page loads nothing from t
 |---|---|
 | `web/` | The game: JavaScript with WebGL 2, no build step. Packed into the app unchanged. |
 | `android/` | The Android app with Android Auto support, a single Java class |
-| `download/` | The finished app (version 1.2.0) with SHA-256 checksum |
+| `download/` | The finished app (version 1.3.0) with SHA-256 checksum |
 | `seite/` | The website with game and tutorial |
 
 For the app, open `android/` in Android Studio, or use a terminal with Gradle 8.14, JDK 17 and Android SDK 36:
@@ -149,8 +152,19 @@ Where to change things, in `web/js/` (names and comments are in German):
 | `orte.js` | sky, light and weather of the three stages |
 | `ui.js`, `main.js` | texts, display, flow, input, save game |
 
-**Your own songs:** put an MP3 into `web/audio/` and add it to `SONGS` in `ton.js`. With two or more songs, the button for
-the next one appears.
+**Your own songs:** put an MP3 into `web/audio/` and add it to `SONGS` in `ton.js`. The first three open the stages,
+the next three the bonus rounds, then it carries on in order.
+
+## Atomlabor FM: the playlist
+
+| Song | Plays with |
+|---|---|
+| Hollywood Smile | Evening sun |
+| Filtered Love | Rain in L.A. |
+| Neon Highway | Midnight |
+| Bring The Flow | Flamingo alarm |
+| Soundclash | Speed camera marathon |
+| Charting the Great Unknown | Donut hunt |
 
 ## Support
 

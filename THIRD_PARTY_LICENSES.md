@@ -11,7 +11,10 @@
 | Cinzel (lettering in the seal) | `docs/` | [Cinzel](https://github.com/NDISCOVER/Cinzel), SIL Open Font License |
 | Voice of the radio host | `web/audio/dj/` | Created with [ElevenLabs](https://elevenlabs.io) (elevenlabs.io). Non-commercial use only, with this credit. Not covered by the MIT license. |
 
-Not covered by the MIT license either: the song in `web/audio/`, the pictures in `web/img/` and `seite/bilder/`, the
+Songs in `web/audio/`: Hollywood Smile, Filtered Love, Neon Highway, Bring The Flow and Soundclash
+are by Atomlabor, made with [Google Flow Music](https://www.flowmusic.app).
+
+Not covered by the MIT license either: the songs, the pictures in `web/img/` and `seite/bilder/`, the
 Atomlabor logo and the "Vibe coded" seal.
 
 Trademarks visible in the pictures belong to their owners.
