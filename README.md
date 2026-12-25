@@ -46,7 +46,7 @@ Maybe you win. Your car has not moved an inch the whole time.
 - A bonus round after each stage: flamingo alarm, speed camera marathon, donut hunt
 - Boosters that push you instantly, plus ramps, drifts and slipstream
 - A radio host who comments on your race and sees every wall you hit
-- Six songs on the radio, one for every stage and every bonus round
+- Six original songs on the radio, one for every stage and every bonus round
 - Film camera with slow motion for the big hits
 - English and German, depending on your device language. The radio host speaks German.
 
@@ -100,7 +100,7 @@ it should look and when it is fun is decided by a human.
 |---|---|
 | Idea, style, characters, decisions | a human: Jens (Atomlabor) |
 | Code, 3D city, effects, one-liners | AI as a tool, directed by Jens |
-| Music | Five of the six songs: Jens, made with [Google Flow Music](https://www.flowmusic.app) |
+| Music | all six songs: Jens, made with [Google Flow Music](https://www.flowmusic.app) |
 | Voice of the radio host | AI voice by [ElevenLabs](https://elevenlabs.io) |
 | Test drives and sign-off | a human: Jens |
 

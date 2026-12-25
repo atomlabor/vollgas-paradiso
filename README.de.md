@@ -46,7 +46,7 @@ Vielleicht gewinnst du. Dein Auto hat sich in der ganzen Zeit keinen Meter beweg
 - Nach jeder Etappe eine Bonusrunde: Flamingo-Alarm, Blitzermarathon, Donut-Jagd
 - Booster zum Einsammeln, die sofort schieben, dazu Rampen, Drifts und Windschatten
 - Ein Moderator, der dein Rennen kommentiert und jede Wand sieht, die du triffst
-- Sechs Songs im Radio, für jede Etappe und jede Bonusrunde einer
+- Sechs eigene Songs im Radio, für jede Etappe und jede Bonusrunde einer
 - Filmkamera mit Zeitlupe bei den großen Treffern
 - Deutsch und Englisch, je nach Gerätesprache. Der Moderator spricht Deutsch.
 
@@ -100,7 +100,7 @@ gebaut wird, wie es aussehen soll und wann es Spaß macht, entscheidet ein Mensc
 |---|---|
 | Idee, Stil, Figuren, Entscheidungen | ein Mensch: Jens (Atomlabor) |
 | Code, 3D-Stadt, Effekte, Sprüche | KI als Werkzeug, angeleitet von Jens |
-| Musik | Fünf der sechs Songs: Jens, umgesetzt mit [Google Flow Music](https://www.flowmusic.app) |
+| Musik | alle sechs Songs: Jens, umgesetzt mit [Google Flow Music](https://www.flowmusic.app) |
 | Stimme des Moderators | KI-Stimme von [ElevenLabs](https://elevenlabs.io) |
 | Probefahrten und Abnahme | ein Mensch: Jens |
 
