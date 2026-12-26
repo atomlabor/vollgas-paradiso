@@ -33,6 +33,8 @@ Als wäre das nicht genug, verliert vor dir ein Obsttransporter seine Ladung, da
 sehen, und irgendwann wirft ein Hubschrauber mit Parkkrallen. Mitternacht, letzte Runde, über der Straße hängt ein
 brennender Ring. Da musst du durch.
 
+Ach ja, die Schweine. Die laufen einfach über die Straße. Und in zweiter Reihe parkt ein UFO.
+
 Vielleicht gewinnst du. Dein Auto hat sich in der ganzen Zeit keinen Meter bewegt.
 
 ## Was dich erwartet
@@ -41,10 +43,16 @@ Vielleicht gewinnst du. Dein Auto hat sich in der ganzen Zeit keinen Meter beweg
 |---|---|
 | ![Ein Obsttransporter fliegt durch die Luft](seite/bilder/obst.webp) **Obsttransporter:** Kisten ausweichen, dann rammen. | ![Ein Wagen mit Blaulicht drängt sich neben dich](seite/bilder/amt.webp) **Ordnungsamt:** abhängen oder wegschieben. |
 | ![Ein Hubschrauber wirft gelbe Parkkrallen ab](seite/bilder/heli.webp) **Hubschrauber:** Wo der rote Ring blinkt, schlägt es ein. | ![Der Wagen springt durch einen brennenden Ring](seite/bilder/ring.webp) **Feuerring:** Rampe treffen, Augen zu, durch. |
+| ![Eine Granate schlägt vor dir auf der Straße ein, der Werfer sitzt auf der Haube](seite/bilder/waffe.webp) **Waffen:** Granatwerfer, Flammenwerfer, Silvesterrakete, Monsterhupe. | ![Eine sandige Schlucht mit Felswänden links und rechts](seite/bilder/weg.webp) **Schleichwege:** drei Stück, ein Holzschild links zeigt die Einfahrt. |
+| ![Ein Schwein mit Flügeln fliegt am Mond vorbei](seite/bilder/schwein.webp) **Schweine:** laufen über die Fahrbahn. Triffst du sie, wachsen ihnen Flügel. | ![Ein UFO schwebt über der Straße und zieht mit einem Lichtstrahl](seite/bilder/ufo.webp) **UFO:** parkt um Mitternacht in zweiter Reihe. Sein Lichtstrahl wirft dich nach vorn. |
 
 - Drei Etappen: Abendsonne, Regen in L.A. und Mitternacht
 - Nach jeder Etappe eine Bonusrunde: Flamingo-Alarm, Blitzermarathon, Donut-Jagd
-- Booster zum Einsammeln, die sofort schieben, dazu Rampen, Drifts und Windschatten
+- Sechs verschiedene Automodelle auf der Strecke, vom Roadster bis zum Pickup, und Fassaden, Asphalt und Felsen nach echten
+  Vorlagen
+- Waffen für die Gegner direkt vor dir, dazu Airbag, Magnet und doppelte Punkte
+- Verrückte Zwischenfälle: Schweine, ein Riesendonut vom Himmel, eine Quietscheente im Regen und das UFO
+- Booster, die sofort schieben und in jedem Rennen woanders liegen, dazu Rampen, Drifts und Windschatten
 - Ein Moderator, der dein Rennen kommentiert und jede Wand sieht, die du triffst
 - Sechs eigene Songs im Radio, für jede Etappe und jede Bonusrunde einer
 - Filmkamera mit Zeitlupe bei den großen Treffern
@@ -73,12 +81,17 @@ Google erklärt das hier: [Testen und unbekannte Quellen](https://developer.andr
 |---|---|---|---|
 | Lenken | Finger auflegen, seitlich ziehen | linker Stick | Pfeiltasten oder A und D |
 | Bremsen | nach unten ziehen | linker Trigger | Pfeil runter oder S |
-| Strom zünden | zweimal tippen oder Blitz-Knopf | A, B, X oder Y | Leertaste |
+| Strom zünden | zweimal tippen oder Blitz-Knopf | A, B oder L1 | Leertaste |
+| Waffe abfeuern | nach oben wischen oder Waffen-Knopf | X, Y oder R1 | F, X oder Strg |
 | Nächster Song | auf die Senderanzeige tippen | – | N |
 | Pause | blaues P | Start | Esc |
 
-Gas gibt der Wagen selbst. In den Einstellungen gibt es drei Stufen Fahrhilfe, den Blitz-Knopf für links oder rechts und
-eine sparsame Grafik. Wird das Handy heiß, nimmt das Spiel die Grafik von allein zurück.
+Gas gibt der Wagen selbst. Der Finger bestimmt, wie schnell der Wagen zur Seite zieht. Lässt du los, bleibt er auf seiner
+Spur und folgt der Kurve.
+
+In den Einstellungen gibt es drei Stufen für die Lenkung und drei für die Fahrhilfe, den Blitz-Knopf für links oder rechts
+und eine sparsame Grafik. Wird das Handy heiß, nimmt das Spiel die Grafik von allein zurück. *Beenden* auf dem Titel und in
+der Pause sichert das Rennen und schließt die App.
 
 ## Wie es dazu kam
 
@@ -90,6 +103,10 @@ Der erste Name war *Standspur*. Inhaltlich richtig, klang aber lahm.
 Vieles ist erst beim Fahren entstanden. Für die Bande hatte der Moderator anfangs fast immer denselben Satz übrig: „Lack
 ist auch nur eine Meinung.“ Lustig, aber nicht jedes Mal. Jetzt hat er zwölf, und keiner kommt wieder, bevor alle dran
 waren. Danach fehlte noch Action. So kamen Obsttransporter, Ordnungsamt und Hubschrauber dazu.
+
+Mit 1.4 wollte ich alles eine Stufe echter: Texturen, Autos, Hubschrauber. Und weil es gerade so schön ernst wurde, laufen
+jetzt Schweine über die Fahrbahn. Die Vorlage für das UFO kommt von mir. Erst nach einer Runde auf echter Hardware war
+klar, dass die Lenkung noch genauer sein darf. Auch das ist jetzt drin.
 
 ## Vibe coded, offen deklariert
 
@@ -126,7 +143,7 @@ Den Inhalt von `ausgabe/` auf den Webspace kopieren. Die Seite lädt nichts von 
 |---|---|
 | `web/` | Das Spiel: JavaScript mit WebGL 2, ohne Build-Schritt. Wird unverändert in die App gepackt. |
 | `android/` | Die Android-App mit Android-Auto-Anbindung, eine einzige Java-Klasse |
-| `download/` | Die fertige App (Version 1.3.0) mit SHA-256-Prüfsumme |
+| `download/` | Die fertige App (Version 1.4.1) mit SHA-256-Prüfsumme |
 | `seite/` | Die Webseite mit Spiel und Anleitung |
 
 Für die App den Ordner `android/` in Android Studio öffnen oder im Terminal mit Gradle 8.14, JDK 17 und Android SDK 36:
@@ -145,8 +162,13 @@ Wo du etwas änderst, in `web/js/`:
 | `gl.js` | Renderer, Licht, Nachbearbeitung, Leistungsstufen |
 | `plan.js` | Streckenverlauf, Ideallinie, Stadtplan |
 | `welt.js`, `plakate.js`, `leute.js` | Straße, Häuser, Palmen, Plakate, Neon, Publikum |
+| `relief.js` | Vorsprünge, Balkone und Gesimse der Häuser |
 | `auto.js`, `netze.js`, `dinge.js` | Autos, Cockpit, Booster, Rampen, Flamingos, Donuts |
+| `koerper.js`, `tiere.js` | Hubschrauber, UFO, Schweine, Ente, Laster und Menschen samt Licht und Schatten |
 | `aktion.js` | Action-Szenen und Filmkamera, Reihenfolge in `PLAN` |
+| `irre.js` | Verrückte Zwischenfälle, je Etappe in `JE` |
+| `waffen.js` | Waffen und Items, Munition und Dauer in `ARTEN` |
+| `wege.js` | Schleichwege, ihre Lage steht in `plan.js` unter `ABK` |
 | `rennen.js` | Fahrphysik, Gegner, Rennen, Bonusrunden, Kamera |
 | `ton.js` | Radio (`SONGS`), Moderator (`SPRUECHE`), Motor und Effekte |
 | `orte.js` | Himmel, Licht und Wetter der drei Etappen |
@@ -177,7 +199,7 @@ Mehr aus dem Labor: [atomlabor.de](https://atomlabor.de) und [blog.atomlabor.de]
 ## Lizenz
 
 Der eigene Code steht unter [MIT](LICENSE). **Ausgenommen** sind Musik, Moderatorenstimme, die Bilder in `web/img/` und
-`seite/bilder/`, das Atomlabor-Logo und das Siegel. Automodell, Texturen, Schriften und three.js haben eigene Lizenzen,
+`seite/bilder/`, die UFO-Textur, das Atomlabor-Logo und das Siegel. Automodell, Texturen, Schriften und three.js haben eigene Lizenzen,
 alles steht in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 Android Auto ist eine Marke von Google LLC. Vollgas Paradiso ist ein Hobbyprojekt und gehört weder zu Google noch zu einem

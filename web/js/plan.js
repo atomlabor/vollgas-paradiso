@@ -35,6 +35,25 @@ export const val = (A, s) => { const f = ((s / T.ds) % T.N + T.N) % T.N, a = Mat
 const G = 24, grid = new Map(); for (let i = 0; i < T.N; i += 2) { const k = Math.floor(T.x[i] / G) + ',' + Math.floor(T.z[i] / G); (grid.get(k) || grid.set(k, []).get(k)).push(i); }
 export function nearest(x, z, max = 5) { const cx = Math.floor(x / G), cz = Math.floor(z / G); let b = -1, bd = 1e18; for (let r = 0; r <= max; r++) { for (let i = -r; i <= r; i++) for (let j = -r; j <= r; j++) if (Math.max(Math.abs(i), Math.abs(j)) === r) for (const q of grid.get((cx + i) + ',' + (cz + j)) || []) { const d = (T.x[q] - x) ** 2 + (T.z[q] - z) ** 2; if (d < bd) { bd = d; b = q; } } if (b >= 0 && r >= 1 && Math.sqrt(bd) < r * G) break; } return { i: b, d: Math.sqrt(bd) }; }
 
+/* ---------- Abkürzungen: schmale Wege, die eine Kurve abschneiden ----------
+   art 0 = Hinterhof (Ziegelmauern), 1 = Schlucht (Fels, Schotter), 2 = Feldweg (Böschung, Büsche). Der Weg zweigt mit einem Knick ab und mündet genauso wieder ein. */
+export const ABK_HW = 4.2;
+const dreh = (x, z, a) => [x * Math.cos(a) - z * Math.sin(a), x * Math.sin(a) + z * Math.cos(a)];
+export const ABK = [{ s0: 445, s1: 985, art: 0 }, { s0: 2040, s1: 2520, art: 1, a0: .2 }, { s0: 3252, s1: 3728, art: 2 }].map((A, nr) => {
+  const sd = -1, p = at(A.s0, sd * 2.5), q = at(A.s1, sd * 2.5), L = Math.hypot(q.x - p.x, q.z - p.z), t0 = dreh(p.tx, p.tz, sd * (A.a0 || .22)), t1 = dreh(q.tx, q.tz, -sd * .30), f = [], M = 600; for (let i = 0; i <= M; i++) { const t = i / M, h = [2 * t ** 3 - 3 * t * t + 1, t ** 3 - 2 * t * t + t, -2 * t ** 3 + 3 * t * t, t ** 3 - t * t]; f.push([p.x * h[0] + t0[0] * L * h[1] + q.x * h[2] + t1[0] * L * h[3], p.z * h[0] + t0[1] * L * h[1] + q.z * h[2] + t1[1] * L * h[3]]); }
+  const l = [0]; for (let i = 1; i <= M; i++) l.push(l[i - 1] + Math.hypot(f[i][0] - f[i - 1][0], f[i][1] - f[i - 1][1])); const len = l[M], N = Math.round(len / DS), W = { ...A, nr: nr + 1, side: sd, len, N, ds: len / N, x: [], z: [], y: [], tx: [], tz: [], k: [], sl: [], md: [], innen: [], vm: [], lim: ABK_HW - 1.05 }; let j = 0; const h0 = p.sl * len, h1 = q.sl * len;
+  for (let i = 0; i <= N; i++) { const s = i / N * len; while (j < M - 1 && l[j + 1] < s) j++; const t = (s - l[j]) / (l[j + 1] - l[j]), u = i / N, a = f[j], b = f[j + 1]; W.x.push(a[0] + (b[0] - a[0]) * t); W.z.push(a[1] + (b[1] - a[1]) * t); W.y.push(p.y * (2 * u ** 3 - 3 * u * u + 1) + h0 * (u ** 3 - 2 * u * u + u) + q.y * (-2 * u ** 3 + 3 * u * u) + h1 * (u ** 3 - u * u)); }
+  for (let i = 0; i <= N; i++) { const a = Math.max(0, i - 1), b = Math.min(N, i + 1), dx = W.x[b] - W.x[a], dz = W.z[b] - W.z[a], m = Math.hypot(dx, dz); W.tx.push(dx / m); W.tz.push(dz / m); W.sl.push((W.y[b] - W.y[a]) / m); let n = nearest(W.x[i], W.z[i], 8), bi = n.i, bd = 1e18; for (let o = -3; o <= 3; o++) { const g = wrap(bi + o), d = (T.x[g] - W.x[i]) ** 2 + (T.z[g] - W.z[i]) ** 2; if (d < bd) { bd = d; bi = g; } } const dd = -(W.x[i] - T.x[bi]) * T.tz[bi] + (W.z[i] - T.z[bi]) * T.tx[bi]; W.md.push(Math.abs(dd)); W.innen.push(Math.abs(dd) < HW + 1.0); if (Math.abs(dd) < 24) W.y[i] = T.y[bi] + (W.y[i] - T.y[bi]) * smooth(9, 24, Math.abs(dd)); }
+  for (let i = 0; i <= N; i++) { const a = Math.max(0, i - 3), b = Math.min(N, i + 3); W.k.push((W.tx[a] * W.tz[b] - W.tz[a] * W.tx[b]) / ((b - a) * W.ds)); W.vm.push(Math.min(74, Math.sqrt(11.5 / Math.max(1e-4, Math.abs(W.k[i]) - .0006)))); } for (let i = N - 1; i >= 0; i--) W.vm[i] = Math.min(W.vm[i], Math.sqrt(W.vm[i + 1] ** 2 + 2 * 11 * W.ds)); return W;
+});
+// Punkt auf dem Schleichweg: u Meter ab Einfahrt, d seitlich
+export const pfad = (A, u, d = 0) => { const f = Math.max(0, Math.min(A.N - 1e-4, u / A.ds)), a = Math.floor(f), t = f - a, l = X => X[a] + (X[a + 1] - X[a]) * t, tx = l(A.tx), tz = l(A.tz); return { x: l(A.x) - tz * d, z: l(A.z) + tx * d, y: l(A.y), tx, tz, k: l(A.k), sl: l(A.sl), i: a, vm: l(A.vm) }; };
+// Nächster Schleichweg: Abstand zur Mittellinie. Ein Rechteck je Weg spart die Suche, wo keiner liegt
+const kasten = ABK.map(A => [Math.min(...A.x), Math.max(...A.x), Math.min(...A.z), Math.max(...A.z)]);
+export function anAbk(x, z, max = 80) { let b = null, bd = max * max; ABK.forEach((A, k) => { const q = kasten[k]; if (x < q[0] - max || x > q[1] + max || z < q[2] - max || z > q[3] + max) return; for (let i = 0; i <= A.N; i += 2) { const d = (A.x[i] - x) ** 2 + (A.z[i] - z) ** 2; if (d < bd) { bd = d; b = { A, i }; } } }); if (!b) return { A: null, i: -1, d: 1e9 }; const { A } = b; for (const o of [-1, 1]) { const i = Math.max(0, Math.min(A.N, b.i + o)), d = (A.x[i] - x) ** 2 + (A.z[i] - z) ** 2; if (d < bd) { bd = d; b.i = i; } } b.d = Math.sqrt(bd); return b; }
+// Wo die Bande offen ist: Ein- und Ausfahrten auf der Innenseite
+export const OFFEN = Array.from({ length: T.N }, (_, i) => { const p = at(i * T.ds, -(HW + 2.35)), n = anAbk(p.x, p.z, 8); return n.d < ABK_HW + .35; });
+
 /* ---------- Gelände ---------- */
 export const HANG = [716, 112]; // hier steht der große Schriftzug
 const h2 = (x, y) => { const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453; return s - Math.floor(s); };
@@ -44,7 +63,8 @@ export function natur(x, z) { // Höhe ohne Straße
   const hills = smooth(260, 60, z) * smooth(230, 620, x) + smooth(900, 1500, x) * .8 + smooth(1000, 1500, z) * smooth(-150, 200, x) + smooth(-330, -700, z) * smooth(0, 300, x) * .7; const f = fbm(x * .0042, z * .0042), r = 1 - Math.abs(noise(x * .009, z * .009) * 2 - 1); let h = 3.4 + hills * (24 + f * 92 + r * 26) + 24 * Math.exp(-(((x - HANG[0]) / 190) ** 2) - ((z - HANG[1] + 45) / 62) ** 2);
   const sea = smooth(-34, -78, x + (noise(z * .01, 3) - .5) * 16); h = h * (1 - sea) + (.2 - 4.2 * smooth(-70, -150, x)) * sea; return h;
 }
-export function boden(x, z) { const n = nearest(x, z, 6), h = natur(x, z); if (n.i < 0) return h; const y = T.y[n.i], w = smooth(24, 95, n.d); return n.d < 30 ? y - 1.3 + (h - y) * w : (y - 1.3) * (1 - w) + h * w; }
+export function boden(x, z) { const h = boden0(x, z), n = anAbk(x, z, 78); if (!n.A) return h; const y = n.A.y[n.i] - 1.5, w = smooth(22, 74, n.d); return Math.min(h, y) * (1 - w) + h * w; }
+function boden0(x, z) { const n = nearest(x, z, 6), h = natur(x, z); if (n.i < 0) return h; const y = T.y[n.i], w = smooth(24, 95, n.d); return n.d < 30 ? y - 1.3 + (h - y) * w : (y - 1.3) * (1 - w) + h * w; }
 
 /* ---------- Bebauung ---------- */
 export function stadt() {
@@ -66,5 +86,7 @@ export function stadt() {
   // Freeway-Schilderbrücken und Überführungen
   for (const [s, n] of [[250, 0], [1010, 1], [1660, 2], [2340, 3], [3010, 0]]) C.schild.push({ s, n, ...at(s) });
   for (const s of [1255, 1925]) C.bruecke.push({ s, ...at(s) });
+  // Schleichwege freiräumen
+  const platz = (o, r) => anAbk(o.x, o.z, r + 1).d > r; C.haus = C.haus.filter(h => { const ca = Math.cos(h.a), sa = Math.sin(h.a); for (let i = -1; i <= 1; i += .25) for (let j = -1; j <= 1; j += .5) { const lx = j * h.d / 2, lz = i * h.w / 2; if (!platz({ x: h.x + lx * ca + lz * sa, z: h.z - lx * sa + lz * ca }, ABK_HW + 2.4)) return false; } return true; }); C.tower = C.tower.filter(h => platz(h, Math.hypot(h.w, h.d) * .5 + 5)); for (const k of ['palm', 'baum', 'lamp']) C[k] = C[k].filter(o => platz(o, ABK_HW + 1.7)); C.tafel = C.tafel.filter(o => platz(o, 12));
   C.start = 0; return C;
 }

@@ -33,6 +33,8 @@ As if that were not enough, a fruit truck loses its load in front of you, the pa
 at some point a helicopter starts dropping wheel clamps. Midnight, last lap, a burning ring hangs above the road. You have
 to go through it.
 
+Oh, and the pigs. They simply walk across the road. And a UFO is double-parked.
+
 Maybe you win. Your car has not moved an inch the whole time.
 
 ## What you get
@@ -41,10 +43,15 @@ Maybe you win. Your car has not moved an inch the whole time.
 |---|---|
 | ![A fruit truck flying through the air](seite/bilder/obst.webp) **Fruit truck:** dodge the crates, then ram it. | ![A patrol car with blue lights pushing in beside you](seite/bilder/amt.webp) **Parking patrol:** lose them or shove them aside. |
 | ![A helicopter dropping yellow wheel clamps](seite/bilder/heli.webp) **Helicopter:** the red ring shows where it hits. | ![The car jumping through a burning ring](seite/bilder/ring.webp) **Ring of fire:** hit the ramp, close your eyes, go. |
+| ![A grenade hits the road in front of you, the launcher sits on the bonnet](seite/bilder/waffe.webp) **Weapons:** grenade launcher, flamethrower, firework rocket, monster horn. | ![A sandy canyon with rock walls on both sides](seite/bilder/weg.webp) **Shortcuts:** three of them, a wooden sign on the left marks the way in. |
+| ![A pig with wings flying past the moon](seite/bilder/schwein.webp) **Pigs:** they cross the road. Hit one and it grows wings. | ![A UFO hovering above the road with a tractor beam](seite/bilder/ufo.webp) **UFO:** double-parks at midnight. Its beam throws you forward. |
 
 - Three stages: evening sun, rain in L.A. and midnight
 - A bonus round after each stage: flamingo alarm, speed camera marathon, donut hunt
-- Boosters that push you instantly, plus ramps, drifts and slipstream
+- Six different car models on the road, from roadster to pickup, and facades, asphalt and rocks based on real surfaces
+- Weapons for the rivals right in front of you, plus airbag, magnet and double points
+- Crazy incidents: pigs, a giant donut from the sky, a rubber duck in the rain and the UFO
+- Boosters that push you instantly and lie somewhere else in every race, plus ramps, drifts and slipstream
 - A radio host who comments on your race and sees every wall you hit
 - Six original songs on the radio, one for every stage and every bonus round
 - Film camera with slow motion for the big hits
@@ -73,12 +80,17 @@ Google explains it here: [Testing and unknown sources](https://developer.android
 |---|---|---|---|
 | Steer | touch and drag sideways | left stick | arrow keys or A and D |
 | Brake | drag down | left trigger | arrow down or S |
-| Fire the boost | double tap or the bolt button | A, B, X or Y | space |
+| Fire the boost | double tap or the bolt button | A, B or L1 | space |
+| Fire the weapon | swipe up or the weapon button | X, Y or R1 | F, X or Ctrl |
 | Next song | tap the station display | – | N |
 | Pause | the blue P | Start | Esc |
 
-The car handles the throttle. The settings offer three levels of driving assist, the bolt button on the left or right and an
-economy graphics mode. If the phone gets hot, the game lowers the graphics by itself.
+The car handles the throttle. Your finger sets how fast the car moves sideways. Let go and it keeps its lane and follows the
+bend.
+
+The settings offer three levels each for steering and driving aid, the bolt button on the left or right and a power saving
+graphics mode. If the phone gets hot, the game lowers the graphics by itself. *Quit* on the title screen and in the pause
+menu saves your race and closes the app.
 
 ## How it came about
 
@@ -90,6 +102,10 @@ The first name was *Standspur*, German for hard shoulder. Accurate, but it sound
 A lot of it only came up while driving. At first the radio host had nearly the same line for every wall: "Paint is just an
 opinion." Funny, but not every time. Now he has twelve, and none comes back before all of them have been used. Then it still
 needed action. That is how the fruit truck, the parking patrol and the helicopter got in.
+
+With 1.4 I wanted everything a notch more real: textures, cars, helicopter. And since it was getting so nicely serious, there
+are now pigs on the road. The pictures the UFO is based on came from me. Only after a round on real hardware was it clear
+that the steering could be more precise. That is in there now, too.
 
 ## Vibe coded, openly declared
 
@@ -126,7 +142,7 @@ Copy the contents of `ausgabe/` to your web space. The page loads nothing from t
 |---|---|
 | `web/` | The game: JavaScript with WebGL 2, no build step. Packed into the app unchanged. |
 | `android/` | The Android app with Android Auto support, a single Java class |
-| `download/` | The finished app (version 1.3.0) with SHA-256 checksum |
+| `download/` | The finished app (version 1.4.1) with SHA-256 checksum |
 | `seite/` | The website with game and tutorial |
 
 For the app, open `android/` in Android Studio, or use a terminal with Gradle 8.14, JDK 17 and Android SDK 36:
@@ -145,8 +161,13 @@ Where to change things, in `web/js/` (names and comments are in German):
 | `gl.js` | renderer, light, post-processing, performance levels |
 | `plan.js` | track layout, racing line, city map |
 | `welt.js`, `plakate.js`, `leute.js` | road, houses, palms, billboards, neon, crowd |
+| `relief.js` | ledges, balconies and cornices of the houses |
 | `auto.js`, `netze.js`, `dinge.js` | cars, cockpit, boosters, ramps, flamingos, donuts |
+| `koerper.js`, `tiere.js` | helicopter, UFO, pigs, duck, truck and people, with their light and shadows |
 | `aktion.js` | action scenes and film camera, order in `PLAN` |
+| `irre.js` | crazy incidents, per stage in `JE` |
+| `waffen.js` | weapons and items, ammo and duration in `ARTEN` |
+| `wege.js` | shortcuts, their position is in `plan.js` under `ABK` |
 | `rennen.js` | driving physics, rivals, races, bonus rounds, camera |
 | `ton.js` | radio (`SONGS`), host lines (`SPRUECHE`), engine and effects |
 | `orte.js` | sky, light and weather of the three stages |
@@ -177,7 +198,7 @@ More from the lab: [atomlabor.de](https://atomlabor.de) and [blog.atomlabor.de](
 ## License
 
 My own code is [MIT](LICENSE). **Not included** are the music, the host's voice, the pictures in `web/img/` and
-`seite/bilder/`, the Atomlabor logo and the seal. The car model, textures, fonts and three.js have their own licenses, all
+`seite/bilder/`, the UFO texture, the Atomlabor logo and the seal. The car model, textures, fonts and three.js have their own licenses, all
 listed in [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
 
 Android Auto is a trademark of Google LLC. Vollgas Paradiso is a hobby project and is not affiliated with Google or any car

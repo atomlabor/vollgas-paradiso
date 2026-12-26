@@ -207,8 +207,8 @@ public class MainActivity extends Activity {
             int bit = 0;
             switch (k) {
                 case KeyEvent.KEYCODE_BUTTON_A: bit = 1; break;
-                case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BUTTON_X: case KeyEvent.KEYCODE_BUTTON_Y:
-                case KeyEvent.KEYCODE_BUTTON_L1: case KeyEvent.KEYCODE_BUTTON_R1: bit = 2; break;
+                case KeyEvent.KEYCODE_BUTTON_X: case KeyEvent.KEYCODE_BUTTON_Y: case KeyEvent.KEYCODE_BUTTON_R1: bit = 8; break;
+                case KeyEvent.KEYCODE_BUTTON_B: case KeyEvent.KEYCODE_BUTTON_L1: bit = 2; break;
                 case KeyEvent.KEYCODE_BUTTON_R2: gas = down ? Math.max(gas, 1) : 0; sendPad(); return true;
                 case KeyEvent.KEYCODE_BUTTON_L2: bremse = down ? Math.max(bremse, 1) : 0; sendPad(); return true;
                 case KeyEvent.KEYCODE_BUTTON_START: case KeyEvent.KEYCODE_MENU: bit = 4; break;
@@ -289,6 +289,7 @@ public class MainActivity extends Activity {
             });
         }
         @JavascriptInterface public void playing(boolean on) { runOnUiThread(() -> { playing = on; updateFocus(); }); }
+        @JavascriptInterface public void quit(String ignored) { runOnUiThread(MainActivity.this::finishAndRemoveTask); }
         @JavascriptInterface public void music(boolean on) { runOnUiThread(() -> { musicOn = on; updateFocus(); }); }
     }
 

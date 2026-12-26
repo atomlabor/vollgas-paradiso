@@ -45,7 +45,7 @@ h1{position:relative;width:max-content;max-width:100%;padding:0 .18em .16em 0;fo
 footer{background:linear-gradient(90deg,#7a2a8c,#d02a72 45%,#d9542b);padding:40px 0}.fu{display:flex;flex-wrap:wrap;gap:20px 32px;align-items:center}.fu img{height:96px;width:auto;filter:drop-shadow(0 0 1px #fff) drop-shadow(0 0 1px #fff)}.fu a{font:400 clamp(32px,5vw,50px)/1.1 Anton,Impact,sans-serif}.fu p{font-size:14px;margin-left:auto;max-width:46ch}
 @media(max-width:860px){section{padding:56px 0}.kopf{grid-template-columns:minmax(0,1fr)}.st,.tip,.vo,.ra,.pk,.sch,.hin,.si,.et article{grid-template-columns:minmax(0,1fr)}.st>div,.st>div+div{padding:18px 0;border-left:0;border-bottom:1px solid #ffffff2e}.vo figure{max-width:250px;margin:auto}.et div{padding:24px 20px 28px}.pk>i{width:100px;height:100px;font-size:74px;border-width:5px;border-radius:14px;order:-1}.si img{max-width:280px}.fu p{margin-left:0}}
 @media(max-width:760px){.geraet{margin:0 -10px;padding:9px;border-radius:18px}#buehne{aspect-ratio:3/4.4}#los{justify-content:center}.top{padding-bottom:36px}.bar nav{width:100%}h1{font-size:24vw}}
-.ac{grid-template-columns:1fr 1fr;gap:26px}.ac article{grid-template-columns:minmax(0,1fr);align-content:start}.ac img{height:auto;min-height:0;aspect-ratio:16/9}.ac article:nth-child(2) img{order:0!important}.ac div{align-self:start;padding:24px 26px 30px}
+.ac dl{margin:14px 0 0;display:grid;gap:10px}.ac dt{font-weight:600}.ac dd{margin:-9px 0 0}.ac{grid-template-columns:1fr 1fr;gap:26px}.ac article{grid-template-columns:minmax(0,1fr);align-content:start}.ac img{height:auto;min-height:0;aspect-ratio:16/9}.ac article:nth-child(2) img{order:0!important}.ac div{align-self:start;padding:24px 26px 30px}
 @media(max-width:700px){.ac{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:861px){.et article:nth-child(2) img{order:2}}
 </style>
@@ -54,34 +54,37 @@ footer{background:linear-gradient(90deg,#7a2a8c,#d02a72 45%,#d9542b);padding:40p
 <header class="top"><div class="w">
   <div class="bar">
     <a class="al" href="https://atomlabor.de"><img src="bilder/atomlabor.png" width="182" height="122" alt=""><span>atomlabor.de</span></a>
-    <nav aria-label="Abschnitte"><a href="#anleitung">Anleitung</a><a href="#action">Action</a><a href="#tour">Tour</a><a href="#radio">Radio</a><a href="#auto">Ab ins Auto</a><a href="#siegel">Siegel</a></nav>
+    <nav aria-label="Abschnitte"><a href="#anleitung">Anleitung</a><a href="#waffen">Waffen</a><a href="#action">Action</a><a href="#irre">Irres</a><a href="#tour">Tour</a><a href="#radio">Radio</a><a href="#auto">Ab ins Auto</a><a href="#siegel">Siegel</a></nav>
   </div>
   <div class="kopf"><h1 aria-label="Vollgas Paradiso"><b>VOLLGAS</b><i>Paradiso</i></h1><div><p class="spruch">Geparkt wie ein Engel. Gefahren wie der Teufel.</p><p>Ein Autorennen aus dem Fahrersitz, einmal quer durch L.A. Du lenkst mit einem Finger, Gas gibt der Wagen selbst.</p></div></div>
   <div class="geraet">
-    <div id="buehne"><picture><source media="(max-width:760px)" srcset="bilder/titel-hoch.webp"><img src="bilder/titel-quer.webp" width="1600" height="900" alt="Blick aus dem Cockpit auf einen Palmenboulevard bei Sonnenuntergang, links ein Plakat von Atomlabor, vorn ein leuchtender Booster"></picture><button id="los"><span>Rennen starten</span></button></div>
+    <div id="buehne"><picture><source media="(max-width:760px)" srcset="bilder/titel-hoch.webp"><img src="bilder/titel-quer.webp" width="1600" height="900" alt="Blick aus dem Cockpit auf einen Palmenboulevard bei Sonnenuntergang, links ein Plakat mit einer Handbremse, vorn ein roter Sportwagen"></picture><button id="los"><span>Rennen starten</span></button></div>
     <div class="unter"><p>Mit Ton. Am Handy am besten quer halten.</p><button id="voll" hidden>Vollbild</button></div>
   </div>
 </div></header>
 
 <section id="anleitung"><div class="w">
   <h2>Finger drauf, ziehen, fertig</h2>
-  <p class="lead">Leg den Finger irgendwo aufs Display. Seitlich ziehen lenkt, nach unten ziehen bremst. Der Nullpunkt wandert mit, Gegenlenken greift also sofort.</p>
+  <p class="lead">Leg den Finger irgendwo aufs Display. Seitlich ziehen lenkt, nach unten ziehen bremst, nach oben wischen feuert. Lässt du los, bleibt der Wagen auf seiner Spur und folgt der Kurve.</p>
   <div class="st">
-    <div><h3>Touchscreen</h3><dl><dt>Lenken</dt><dd>seitlich ziehen</dd><dt>Bremsen</dt><dd>nach unten ziehen</dd><dt>Strom</dt><dd>zweimal kurz tippen oder der Blitz-Knopf</dd><dt>Pause</dt><dd>das blaue P oben</dd></dl></div>
-    <div><h3>Gamepad</h3><dl><dt>Lenken</dt><dd>linker Stick</dd><dt>Gas, Bremse</dt><dd>rechter und linker Trigger</dd><dt>Strom</dt><dd>A, B, X oder Y</dd><dt>Pause</dt><dd>Start</dd></dl></div>
-    <div><h3>Tastatur</h3><dl><dt>Lenken</dt><dd>Pfeiltasten oder A und D</dd><dt>Bremsen</dt><dd>Pfeil runter oder S</dd><dt>Strom</dt><dd>Leertaste</dd><dt>Song weiter</dt><dd>N</dd><dt>Pause</dt><dd>Esc</dd></dl></div>
+    <div><h3>Touchscreen</h3><dl><dt>Lenken</dt><dd>seitlich ziehen</dd><dt>Bremsen</dt><dd>nach unten ziehen</dd><dt>Strom</dt><dd>zweimal kurz tippen oder der Blitz-Knopf</dd><dt>Feuer</dt><dd>nach oben wischen oder der Waffen-Knopf</dd><dt>Pause</dt><dd>das blaue P oben</dd></dl></div>
+    <div><h3>Gamepad</h3><dl><dt>Lenken</dt><dd>linker Stick</dd><dt>Gas, Bremse</dt><dd>rechter und linker Trigger</dd><dt>Strom</dt><dd>A, B oder L1</dd><dt>Feuer</dt><dd>X, Y oder R1</dd><dt>Pause</dt><dd>Start</dd></dl></div>
+    <div><h3>Tastatur</h3><dl><dt>Lenken</dt><dd>Pfeiltasten oder A und D</dd><dt>Bremsen</dt><dd>Pfeil runter oder S</dd><dt>Strom</dt><dd>Leertaste</dd><dt>Feuer</dt><dd>F, X oder Strg</dd><dt>Song weiter</dt><dd>N</dd><dt>Pause</dt><dd>Esc</dd></dl></div>
   </div>
   <div class="tip">
+    <p><b>So lenkst du genau.</b> Je weiter du ziehst, desto schneller zieht der Wagen zur Seite. Kurz ziehen, loslassen, und er steht auf der neuen Spur. In den Einstellungen gibt es die Lenkung sanft, normal und direkt.</p>
     <p><b>Die Fahrhilfe hat drei Stufen.</b> Bei „viel“ findet der Wagen fast allein durch die Kurve, bei „aus“ gehört er dir. Zum Eingewöhnen steht sie auf „mittel“.</p>
     <p><b>Driften geht auch.</b> Kräftig einlenken und dabei den Finger tief nach unten ziehen. Das Heck kommt, und der Strom lädt.</p>
+    <p><b>Genug für heute?</b> In der App steht auf dem Titel und in der Pause „Beenden“. Dein Rennen wird vorher gesichert.</p>
   </div>
 </div></section>
 
 <section id="vorn"><div class="w vo">
   <div><h2>So kommst du nach vorn</h2>
   <dl>
-    <div><dt>Leuchtende Blitze</dt><dd>Durchfahren gibt sofort Schub. Mehrere am Stück geben mehr.</dd></div>
+    <div><dt>Leuchtende Blitze</dt><dd>Durchfahren gibt sofort Schub. Mehrere am Stück geben mehr. Sie liegen in jedem Rennen woanders.</dd></div>
     <div><dt>Strom</dt><dd>Lädt beim Bremsen, Driften und im Windschatten. Der Ring um den Blitz-Knopf zeigt, wie viel drin ist. Zünden, wann du willst.</dd></div>
+    <div><dt>Schleichwege</dt><dd>Drei Stück pro Runde. Ein Holzschild am linken Rand zeigt die Einfahrt, dahinter geht es kürzer und es liegt etwas zum Mitnehmen.</dd></div>
     <div><dt>Abräumen</dt><dd>Triffst du einen Gegner mit Schub von hinten, hebt er ab. Du nicht.</dd></div>
     <div><dt>Rampen</dt><dd>Drei Stück pro Runde. Je schneller, desto weiter, und in der Luft hängen noch mehr Blitze.</dd></div>
     <div><dt>Knapp vorbei</dt><dd>Dicht am Gegner überholen bringt Punkte und Strom.</dd></div>
@@ -89,14 +92,34 @@ footer{background:linear-gradient(90deg,#7a2a8c,#d02a72 45%,#d9542b);padding:40p
   <figure><img src="bilder/clip.webp" width="420" height="678" alt="Handyvideo im Spiel: Das Auto fliegt über eine Rampe, darunter witzige Kommentare" loading="lazy"><figcaption>Nach großen Stunts landet dein Sprung als Clip im Netz. Die Kommentare sind gnadenlos.</figcaption></figure>
 </div></section>
 
+<section id="waffen"><div class="w">
+  <h2>Der Granatwerfer sitzt auf der Haube</h2>
+  <p class="lead">Waffen und Items sammelst du unterwegs ein. Der rote Ring zeigt, wen es trifft, ein Wisch nach oben feuert. Was wo liegt, wird für jedes Rennen neu gewürfelt.</p>
+  <div class="et ac">
+    <article style="--c:#8a3b00"><img src="bilder/waffe.webp" width="1200" height="675" alt="Eine Granate schlägt vor dir auf der Straße ein, der Granatwerfer sitzt auf der Motorhaube" loading="lazy"><div><h3>Waffen</h3><dl><dt>Granatwerfer</dt><dd>drei Schuss, macht vorne Platz</dd><dt>Flammenwerfer</dt><dd>reicht etwa vier Autolängen, also ran an die Stoßstange</dd><dt>Silvesterrakete</dt><dd>zwei Stück, holt auch den Hubschrauber vom Himmel</dd><dt>Monsterhupe</dt><dd>schiebt alle zur Seite</dd></dl></div></article>
+    <article style="--c:#7a4a1c"><img src="bilder/weg.webp" width="1200" height="675" alt="Ein Schleichweg führt durch eine sandige Schlucht" loading="lazy"><div><h3>Items</h3><dl><dt>Airbag</dt><dd>Bande und Rempler tun nicht weh</dd><dt>Magnet</dt><dd>zieht alle Blitze an</dd><dt>Doppelte Punkte</dt><dd>14 Sekunden lang</dd></dl><p style="margin-top:16px">Auf jedem Schleichweg wartet eine Waffe, hier in der Schlucht.</p></div></article>
+  </div>
+</div></section>
+
 <section id="action"><div class="w">
   <h2>Und dann kommt der Obsttransporter</h2>
   <p class="lead">In jeder Etappe wird es ab der zweiten Runde ungemütlich. Oben im Bild steht, was zu tun ist. Bei den großen Treffern schaltet das Spiel auf Filmkamera und Zeitlupe, das Lenken übernimmt solange der Wagen.</p>
   <div class="et ac">
-    <article style="--c:#b34700"><img src="bilder/obst.webp" width="1200" height="675" alt="Ein Laster voller Orangen verliert Kisten auf der Fahrbahn" loading="lazy"><div><h3>Obsttransporter</h3><p>Erst den Kisten ausweichen. Steht oben „Jetzt rammen!“, ist dein Strom voll: zünden und drauf.</p></div></article>
-    <article style="--c:#2450d8"><img src="bilder/amt.webp" width="1200" height="675" alt="Ein weißer Wagen mit Blaulicht drängt sich neben dich" loading="lazy"><div><h3>Ordnungsamt</h3><p>Jeder Rempler kostet dich einen Strafzettel. Häng die Wagen mit Strom ab oder lenk dagegen und schieb sie weg.</p></div></article>
-    <article style="--c:#b0102a"><img src="bilder/heli.webp" width="1200" height="675" alt="Ein Hubschrauber wirft gelbe Parkkrallen vor dir ab" loading="lazy"><div><h3>Hubschrauber</h3><p>Er wirft Parkkrallen. Wo der rote Ring blinkt, schlägt gleich eine ein. Ohne Treffer gibt es den dicken Bonus.</p></div></article>
-    <article style="--c:#8a2be2"><img src="bilder/ring.webp" width="1200" height="675" alt="Der Wagen fliegt durch einen brennenden Ring" loading="lazy"><div><h3>Feuerring</h3><p>In der letzten Runde hängt er hinter der dritten Rampe. Mittig abspringen, danach wartet das Feuerwerk.</p></div></article>
+    <article style="--c:#b34700"><img src="bilder/obst.webp" width="1200" height="675" alt="Ein Laster voller Orangen verliert in der Kurve eine Kiste" loading="lazy"><div><h3>Obsttransporter</h3><p>Erst den Kisten ausweichen. Steht oben „Jetzt rammen!“, ist dein Strom voll: zünden und drauf.</p></div></article>
+    <article style="--c:#2450d8"><img src="bilder/amt.webp" width="1200" height="675" alt="Zwei weiße Wagen mit Blaulicht im Regen direkt vor dir" loading="lazy"><div><h3>Ordnungsamt</h3><p>Jeder Rempler kostet dich einen Strafzettel. Häng die Wagen mit Strom ab oder lenk dagegen und schieb sie weg.</p></div></article>
+    <article style="--c:#b0102a"><img src="bilder/heli.webp" width="1200" height="675" alt="Ein Hubschrauber über der Straße wirft eine gelbe Parkkralle ab, ein roter Ring markiert die Einschlagstelle" loading="lazy"><div><h3>Hubschrauber</h3><p>Er wirft Parkkrallen. Wo der rote Ring blinkt, schlägt gleich eine ein. Ohne Treffer gibt es den dicken Bonus. Oder du hast eine Silvesterrakete dabei.</p></div></article>
+    <article style="--c:#8a2be2"><img src="bilder/ring.webp" width="1200" height="675" alt="Ein brennender Ring über der nächtlichen Straße" loading="lazy"><div><h3>Feuerring</h3><p>In der letzten Runde hängt er hinter der dritten Rampe. Mittig abspringen, danach wartet das Feuerwerk.</p></div></article>
+  </div>
+</div></section>
+
+<section id="irre"><div class="w">
+  <h2>Schweine auf der Fahrbahn</h2>
+  <p class="lead">Zwischendurch passieren Dinge, die in keinem Verkehrsfunk vorkommen. Wann und wo, weiß vorher niemand.</p>
+  <div class="et ac">
+    <article style="--c:#a83a68"><img src="bilder/schwein.webp" width="1200" height="675" alt="Ein Schwein mit weißen Flügeln fliegt nachts am Mond vorbei" loading="lazy"><div><h3>Schweinerotte</h3><p>Rennt quer über die Straße. Ausweichen bringt Punkte. Fährst du hinein, klappen sie die Flügel aus. Verletzt wird keines.</p></div></article>
+    <article style="--c:#b3246a"><img src="bilder/donut.webp" width="1200" height="675" alt="Ein riesiger Donut mit rosa Glasur steht auf der Straße" loading="lazy"><div><h3>Riesendonut</h3><p>Fällt vom Himmel und bleibt im Asphalt stecken. Durchs Loch passt du genau durch.</p></div></article>
+    <article style="--c:#8f6500"><img src="bilder/ente.webp" width="1200" height="675" alt="Eine riesige gelbe Quietscheente hüpft im Regen die Straße entlang" loading="lazy"><div><h3>Quietscheente</h3><p>Hüpft im Regen vor dir her. Ist sie gerade oben, fährst du drunter durch.</p></div></article>
+    <article style="--c:#0b6f8a"><img src="bilder/ufo.webp" width="1200" height="675" alt="Ein UFO schwebt nachts über der Straße und leuchtet sie mit einem Lichtstrahl aus" loading="lazy"><div><h3>UFO</h3><p>Parkt um Mitternacht in zweiter Reihe. Fahr in den Lichtstrahl: Er hebt dich an und wirft dich nach vorn.</p></div></article>
   </div>
 </div></section>
 
@@ -139,11 +162,11 @@ footer{background:linear-gradient(90deg,#7a2a8c,#d02a72 45%,#d9542b);padding:40p
     <img src="bilder/siegel.webp" width="802" height="849" alt="Siegel: Vibe coded, KI als Werkzeug. Von Menschen erdacht und gestaltet, an echter Hardware erprobt. Offen deklariert." loading="lazy">
     <div><h2>Vibe coded, und das steht hier offen drauf</h2>
     <p class="lead">Die Ansage kommt von Atomlabor, den Code hat eine KI geschrieben. Auch die Stimme des Moderators kommt von einer KI, und die sechs Songs hat Atomlabor mit Google Flow Music umgesetzt.</p>
-    <p>Die Stadt entsteht beim Laden: Häuser, Palmen, Neonschilder und Plakate werden live berechnet. Himmel und Bodentexturen beruhen auf echten Aufnahmen.</p>
+    <p>Die Stadt entsteht beim Laden: Häuser, Palmen, Neonschilder und Plakate werden live berechnet. Himmel, Asphalt, Putz, Leder und Felsen beruhen auf echten Aufnahmen.</p>
     <p><b>Quellcode:</b> liegt offen auf <a href="https://github.com/atomlabor/vollgas-paradiso">GitHub</a>. Läuft es bei dir im Auto? Oder eben nicht? Schreib es dort als Issue.</p></div>
   </div>
   <div class="cr">
-    <p><b>Auto:</b> <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> von Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, fürs Spiel vereinfacht und umgefärbt. <b>Himmel und Texturen:</b> <a href="https://polyhaven.com">Poly Haven</a>, CC0.</p>
+    <p><b>Auto:</b> <a href="https://github.com/KhronosGroup/glTF-Sample-Assets/tree/main/Models/CarConcept">Car Concept</a> von Eric Chadwick, © 2024 Darmstadt Graphics Group GmbH, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>, fürs Spiel vereinfacht und umgefärbt. Die anderen fünf Automodelle sind eigene. <b>Himmel und Texturen:</b> <a href="https://polyhaven.com">Poly Haven</a> und <a href="https://ambientcg.com">ambientCG</a>, beide CC0.</p>
     <p><b>Musik:</b> alle sechs Songs von Atomlabor, umgesetzt mit <a href="https://www.flowmusic.app">Google Flow Music</a>. <b>Moderator:</b> Stimme erzeugt mit ElevenLabs (<a href="https://elevenlabs.io">elevenlabs.io</a>). <b>Technik und Schriften:</b> three.js (MIT), Anton und Barlow (SIL OFL), Yellowtail (Apache 2.0).</p>
   </div>
 </div></section>

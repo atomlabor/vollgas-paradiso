@@ -9,7 +9,7 @@ export const m4 = (x, y, z, ry = 0, sx = 1, sy = 1, sz = 1, rx = 0, rz = 0) => n
 export const U = {
   uTime: { value: 0 }, uSky: { value: null }, uNoise: { value: null }, uSunD: { value: V3(0, .2, 1) }, uSunC: { value: V3(1, 1, 1) }, uSunAz: { value: 0 },
   uAmbU: { value: V3(.2, .2, .3) }, uAmbD: { value: V3(.1, .08, .08) }, uGnd: { value: V3(.05, .05, .06) }, uHaze: { value: new T.Vector2(.0012, .9) }, uHazeC: { value: V3(1, 1, 1) },
-  uNacht: { value: 0 }, uNass: { value: 0 }, uHP: { value: V3() }, uHD: { value: V3(0, 0, 1) }, uHI: { value: 0 }, uBlitz: { value: 0 }, uHz: { value: Array.from({ length: 7 }, () => V3()) },
+  uNacht: { value: 0 }, uNass: { value: 0 }, uHP: { value: V3() }, uHD: { value: V3(0, 0, 1) }, uHI: { value: 0 }, uBlitz: { value: 0 }, uPr: { value: null }, uPn: { value: 0 }, uPP: { value: Array.from({ length: 48 }, () => V3()) }, uHz: { value: Array.from({ length: 7 }, () => V3()) },
 };
 export const GL = `
 #define PI 3.14159265
@@ -19,6 +19,11 @@ vec3 env(vec3 d,float l){ vec3 s=skyT(vec3(d.x,max(d.y,.004),d.z),l); return mix
 vec3 hz(vec2 d){ float a=acos(clamp(dot(normalize(d+1e-5),normalize(uSunD.xz)),-1.,1.))*1.9098; int i=int(min(a,5.)); return mix(uHz[i],uHz[i+1],smoothstep(0.,1.,clamp(a-float(i),0.,1.))); }
 vec4 dunst(vec3 w){ vec3 v=w-cameraPosition; float D=length(v); vec3 c=hz(v.xz)*uHazeC; return vec4(c,uHaze.y*(1.-exp(-D*uHaze.x*exp(-max(w.y-4.,0.)*.009)))); }
 float h1(vec2 p){ vec3 q=fract(vec3(p.xyx)*.1031); q+=dot(q,q.yzx+33.33); return fract((q.x+q.y)*q.z); }
+// Rundumbilder entlang der Strecke: 48 Standpunkte als Oktaeder-Kacheln, vier Unschärfen (0 = klar, 3 = reines Umgebungslicht)
+uniform sampler2D uPr; uniform float uPn;
+vec3 pro1(float k,vec3 d,int lv){ d/=abs(d.x)+abs(d.y)+abs(d.z); vec2 u=d.y>=0.?d.xz:(1.-abs(d.zx))*vec2(d.x>=0.?1.:-1.,d.z>=0.?1.:-1.); u=u*.5+.5; vec2 t=vec2(mod(k,8.),floor(k/8.)); float S=lv==0?128.:lv==3?32.:64.; vec2 o=lv==0?vec2(0.):lv==1?vec2(0.,768.):lv==2?vec2(512.,768.):vec2(0.,1152.); return textureLod(uPr,(o+(t+.5)*S+(u-.5)*(S-1.5))/vec2(1024.,1344.),0.).rgb; }
+// Straßenschlucht: der Strahl trifft links und rechts auf eine Wand in 16 m Abstand, so wandern die Spiegelungen beim Fahren mit
+vec3 pbox(vec3 o,vec3 T,vec3 R){ float q=abs(R.x*T.z-R.z*T.x); float t=min(16./max(q,.05),320.); if(R.y<0.) t=min(t,(1.3+max(o.y,0.))/max(-R.y,.004)); return o+R*t; }
 vec3 kegel(vec3 w,vec3 N){ if(uHI<.01) return vec3(0.); vec3 v=w-uHP; float D=length(v); v/=D; float a=dot(v,uHD); float side=length(v-uHD*a); float k=smoothstep(.34,.05,side)*step(0.,a); return vec3(1.,.93,.82)*uHI*k*(.25+.75*max(dot(N,-v),0.))/(1.+D*D*.0016)*smoothstep(150.,40.,D); }
 `;
 const FS_VS = `varying vec2 vU; void main(){ vU=position.xy*.5+.5; gl_Position=vec4(position.xy,0.,1.); }`;
@@ -86,7 +91,7 @@ void main(){ vec2 u=vU; vec2 c=u-.5; float glanz=0.;
  if(uRad>.004){ vec2 d=(u-uFlucht); float m=smoothstep(.10,.62,length(d*vec2(1.,.8))); d*=uRad*m*(.80+.40*fract(texture2D(uNoise,vU*uAsp*3.7).a+uTime*3.1)); s=s*.28+texture2D(tex,u-d*.25).rgb*.24+texture2D(tex,u-d*.5).rgb*.20+texture2D(tex,u-d*.75).rgb*.16+texture2D(tex,u-d).rgb*.12; }
  s+=texture2D(bloom,u).rgb*uBl; s*=1.+glanz*.25;
  if(uStr>.01){ s+=texture2D(rays,vU).rgb*uStr*vec3(1.,.78,.58)*mix(.05,1.,smoothstep(.30,.50,vU.y)); vec2 g=(uSo-.5)*uAsp, p=(vU-.5)*uAsp; float f=0.; vec3 fl=vec3(0.); fl+=vec3(1.,.45,.2)*smoothstep(.09,.07,length(p+g*.45))*.05; fl+=vec3(.3,.8,1.)*smoothstep(.045,.03,length(p+g*.8))*.07; fl+=vec3(1.,.3,.7)*smoothstep(.16,.145,length(p+g*1.25))*smoothstep(.11,.15,length(p+g*1.25))*.06; float ey=abs(vU.y-uSo.y); fl+=vec3(1.,.55,.35)*exp(-ey*150.)*exp(-abs(p.x-g.x)*2.2)*.5; s+=fl*uStr*1.6; } float v=1.-dot(c*vec2(.95,1.1),c*vec2(.95,1.1))*.85; s*=v*uExp; s=mix(s,uFlash.rgb,uFlash.a);
- s=aces(s); float g=dot(s,vec3(.3,.59,.11)); s=mix(vec3(g),s,uSat); s=mix(s,s*s*(3.-2.*s),.22); s+=vec3(.018,.004,.030)*(1.-g)*(1.-g); // Schatten leicht violett
+ s=aces(s); float g=dot(s,vec3(.3,.59,.11)); s=mix(vec3(g),s,uSat); s=mix(s,s*s*(3.-2.*s),.30); s*=mix(vec3(.955,1.,1.045),vec3(1.03,1.,.955),smoothstep(.08,.75,g)); // Schatten kühl, Lichter warm
  s=pow(max(s,0.),vec3(1./2.2)); s+=(texture2D(uNoise,vU*uAsp*3.1+fract(uTime*vec2(7.13,3.71))).a-.5)*.018; gl_FragColor=vec4(s,1.); }`;
 
 // Leistungsstufen wie bei Standgas: 0 = volle Pracht, 3 = das Handy glüht
@@ -101,7 +106,7 @@ export class Gfx {
     const fm = (fs, u, d) => new T.ShaderMaterial({ vertexShader: FS_VS, fragmentShader: fs, uniforms: u, defines: d || {}, depthTest: false, depthWrite: false, blending: T.NoBlending }), tx = () => ({ value: null }), v2 = () => ({ value: new T.Vector2() });
     this.pre = fm(PRE_FS, { tex: tx(), px: v2(), th: { value: 1.1 } }); this.dn = fm(DN_FS, { tex: tx(), px: v2() }); this.up = fm(UP_FS, { tex: tx(), add: tx(), px: v2() });
     this.ray = fm(RAY_FS, { tex: tx(), uNoise: U.uNoise, uSo: v2() }); this.str = 0;
-    const ou = { rays: tx(), uSo: v2(), uStr: { value: 0 }, tex: tx(), bloom: tx(), uNoise: U.uNoise, uAsp: v2(), uFlucht: { value: new T.Vector2(.5, .5) }, uTime: U.uTime, uRad: { value: 0 }, uSat: { value: 1.12 }, uBl: { value: .34 }, uRegen: { value: 0 }, uKante: { value: .4 }, uExp: { value: 1 }, uFlash: { value: new T.Vector4() }, uWi: { value: V3() } }; this.ou = ou; this.out = fm(OUT_FS, ou); this.outR = fm(OUT_FS, ou, { REGEN: 1 });
+    const ou = { rays: tx(), uSo: v2(), uStr: { value: 0 }, tex: tx(), bloom: tx(), uNoise: U.uNoise, uAsp: v2(), uFlucht: { value: new T.Vector2(.5, .5) }, uTime: U.uTime, uRad: { value: 0 }, uSat: { value: 1.03 }, uBl: { value: .22 }, uRegen: { value: 0 }, uKante: { value: .4 }, uExp: { value: 1 }, uFlash: { value: new T.Vector4() }, uWi: { value: V3() } }; this.ou = ou; this.out = fm(OUT_FS, ou); this.outR = fm(OUT_FS, ou, { REGEN: 1 });
     // Himmel: ein großes Dreieck ganz hinten, kommt erst nach der Welt und füllt nur, was frei blieb
     this.sky = new T.Mesh(tri, mat(`uniform mat4 uInv; varying vec3 vD; void main(){ vec4 a=uInv*vec4(position.xy,1.,1.); vD=a.xyz/a.w-cameraPosition; gl_Position=vec4(position.xy,.99999,1.); }`, `varying vec3 vD; void main(){ vec3 d=normalize(vD); vec3 c=skyT(d,0.); c=mix(c,hz(d.xz)*uHazeC,smoothstep(.055,-.01,d.y)*uHaze.y); gl_FragColor=vec4(c+uBlitz*vec3(.5,.55,.8)*smoothstep(-.1,.5,d.y),1.); }`, { uInv: { value: new T.Matrix4() } }, { depthWrite: false })); this.sky.frustumCulled = false; this.sky.renderOrder = 20; this.sky.layers.enable(1); this.sky.layers.enable(2); this.scene.add(this.sky);
     this.sky.onBeforeRender = (r, s, c) => { this.sky.material.uniforms.uInv.value.copy(c.matrixWorld).multiply(c.projectionMatrixInverse); this.sky.material.uniformsNeedUpdate = true; };
@@ -127,5 +132,21 @@ export class Gfx {
     let acc = M[M.length - 1][0]; for (let i = M.length - 2; i >= 0; i--) { this.up.uniforms.tex.value = acc.texture; this.up.uniforms.add.value = M[i][0].texture; this.up.uniforms.px.value.set(1 / acc.width, 1 / acc.height); this.pass(this.up, M[i][1]); acc = M[i][1]; }
     const o = this.ou, as = this.w / this.h; // Strahlen: helle Stellen zur Sonne hin verwischen, alles davor wirft Schatten in die Luft
     let st = 0; if (this.str > 0 && this.level < 3) { const v = this._s ||= V3(); v.copy(U.uSunD.value).multiplyScalar(1000).add(cam.position).project(cam); if (v.z < 1 && Math.abs(v.x) < 1.7 && Math.abs(v.y) < 1.7) { st = this.str * Math.min(1, (1.7 - Math.abs(v.x)) * 2); o.uSo.value.set(v.x * .5 + .5, v.y * .5 + .5); this.ray.uniforms.uSo.value.copy(o.uSo.value); this.ray.uniforms.tex.value = M[Math.min(1, M.length - 1)][0].texture; this.pass(this.ray, this.rray); o.rays.value = this.rray.texture; } } o.uStr.value = st; o.tex.value = this.rt.texture; o.bloom.value = acc.texture; o.uAsp.value.set(as > 1 ? as : 1, as > 1 ? 1 : 1 / as); o.uRad.value = this.rad; o.uFlash.value.set(...this.flash); this.flash[3] = Math.max(0, this.flash[3] - dt * 3.2); o.uRegen.value = this.regen; o.uKante.value = this.kante; o.uWi.value.set(...this.wisch); o.uExp.value = this.exp; this.pass(this.regen > .01 && this.level < 3 ? this.outR : this.out, null);
+  }
+}
+
+/* ---------- Rundumbilder: die Stadt aus 48 Standpunkten, einmal je Etappe gerechnet ---------- */
+const PRO_FS = `precision highp float; varying vec2 vU; uniform sampler2D tex; uniform vec2 uR; // Kegelweite, Streuproben
+#define PI 3.14159265
+vec3 hol(vec3 d,float l){ vec3 a=abs(d); vec2 u; vec2 f; if(a.x>=a.y&&a.x>=a.z){ f=vec2(d.x>0.?0.:1.,0.); u=vec2(d.x>0.?d.z:-d.z,d.y)/a.x; } else if(a.y>=a.z){ f=vec2(d.y>0.?2.:0.,d.y>0.?0.:1.); u=vec2(d.y>0.?d.x:-d.x,d.z)/a.y; } else { f=vec2(d.z>0.?1.:2.,1.); u=vec2(d.z>0.?-d.x:d.x,d.y)/a.z; } float r=.5*exp2(l)/128.; u=clamp(u*.5+.5,r,1.-r); return min(textureLod(tex,(f+u)/vec2(3.,2.),l).rgb,vec3(30.)); }
+void main(){ vec2 e=(vU-.5)*2.*uR.y; e=clamp(e,-1.,1.); vec3 d=vec3(e.x,1.-abs(e.x)-abs(e.y),e.y); if(d.y<0.) d.xz=(1.-abs(d.zx))*vec2(d.x>=0.?1.:-1.,d.z>=0.?1.:-1.); d=normalize(d);
+ if(uR.x<.01){ gl_FragColor=vec4(hol(d,0.),1.); return; } vec3 t=normalize(abs(d.y)<.9?cross(d,vec3(0.,1.,0.)):cross(d,vec3(1.,0.,0.))),b=cross(d,t); vec3 c=vec3(0.); float w=0.; float n=uR.x>.9?40.:20.; for(float i=0.;i<n;i++){ float r=sqrt((i+.5)/n)*uR.x,p=i*2.39996; float z=sqrt(max(0.,1.-r*r)); vec3 q=normalize(d*max(z,.02)+(t*cos(p)+b*sin(p))*r); c+=min(hol(q,uR.x>.9?4.:uR.x>.4?3.:2.),vec3(12.)); w+=1.; } gl_FragColor=vec4(c/w,1.); }`;
+export class Proben {
+  constructor(g) { this.g = g; const o = { type: g.pack ? T.UnsignedInt101111Type : g.hdr ? T.HalfFloatType : T.UnsignedByteType, format: g.pack ? T.RGBFormat : T.RGBAFormat, magFilter: T.LinearFilter }; this.face = new T.WebGLRenderTarget(384, 256, { ...o, depthBuffer: true, minFilter: T.LinearMipmapLinearFilter, generateMipmaps: true }); this.atlas = new T.WebGLRenderTarget(1024, 1344, { ...o, depthBuffer: false, minFilter: T.LinearFilter, generateMipmaps: false }); this.cam = new T.PerspectiveCamera(90, 1, .6, 2600); this.m = new T.ShaderMaterial({ vertexShader: FS_VS, fragmentShader: PRO_FS, uniforms: { tex: { value: this.face.texture }, uR: { value: new T.Vector2() } }, depthTest: false, depthWrite: false, blending: T.NoBlending }); }
+  async rechnen(P, aus, schritt) { // P: Standpunkte; aus: Dinge, die nicht mit aufs Bild sollen
+    const { g, face: F, atlas: A, cam } = this, r = g.r, n = this.max || 48, D = [[1, 0, 0], [-1, 0, 0], [0, 1, 0], [0, -1, 0], [0, 0, 1], [0, 0, -1]], sp = g.spr.n; U.uPn.value = 0; U.uPr.value = null; const an = aus.map(o => o.visible); F.scissorTest = A.scissorTest = true;
+    for (let k = 0; k < 48; k++) { U.uPP.value[k].copy(P[k]); const kk = Math.floor(k * n / 48); if (kk !== Math.floor((k - 1) * n / 48) || k === 0) { aus.forEach(o => o.visible = false); g.spr.mesh.visible = false; for (let i = 0; i < 6; i++) { cam.position.copy(P[k]); cam.up.set(0, i === 2 || i === 3 ? 0 : 1, i === 2 || i === 3 ? 1 : 0); cam.lookAt(P[k].x + D[i][0], P[k].y + D[i][1], P[k].z + D[i][2]); cam.updateMatrixWorld(); F.viewport.set(i % 3 * 128, (i / 3 | 0) * 128, 128, 128); F.scissor.copy(F.viewport); r.setRenderTarget(F); r.clear(true, true, false); r.render(g.scene, cam); } aus.forEach((o, i) => o.visible = an[i]); }
+      for (const [S, ox, oy, w] of [[128, 0, 0, 0], [64, 0, 768, .22], [64, 512, 768, .55], [32, 0, 1152, 1]]) { A.viewport.set(ox + k % 8 * S, oy + (k >> 3) * S, S, S); A.scissor.copy(A.viewport); this.m.uniforms.uR.value.set(w, S / (S - 1.5)); g.pass(this.m, A); } if (k % 3 === 2) { schritt?.(k / 48); await new Promise(q => setTimeout(q, 0)); } }
+    U.uPr.value = A.texture; U.uPn.value = 48; g.spr.n = sp; r.setRenderTarget(null);
   }
 }
